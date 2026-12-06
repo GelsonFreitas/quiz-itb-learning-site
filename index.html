@@ -139,7 +139,7 @@ input:focus{border-color:var(--blue)}
 
 /* PIX */
 .pix-card{padding:22px;margin-top:14px;text-align:center}
-.qr{width:210px;height:210px;margin:16px auto;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:10px}
+.qr{display:block;width:210px;height:210px;margin:16px auto;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:10px;object-fit:contain}
 .qr canvas{width:100%;height:100%;image-rendering:pixelated}
 .codebox{display:flex;gap:8px;margin-top:12px}
 .codebox input{flex:1;font-size:12px;min-width:0}
@@ -215,7 +215,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
       <div class="steps">
         <div><span class="num">1</span><span><b>Responda às 12 perguntas</b> escolhendo a opção mais parecida com você.</span></div>
         <div><span class="num">2</span><span><b>Informe seu e-mail</b> para gerar seu relatório personalizado.</span></div>
-        <div><span class="num">3</span><span><b>Libere o relatório por Pix de R$ 5,60 no Mercado Pago</b> — só Pix, sem cartão. O servidor do quiz confirma o Pix aprovado e libera o relatório automaticamente nesta página.</span></div>
+        <div><span class="num">3</span><span><b>Libere o relatório por Pix de R$ 5,60</b> — só Pix, sem cartão e sem sair desta página: o QR Code e o código copia e cola aparecem aqui mesmo, e o relatório é liberado automaticamente quando o Pix é confirmado.</span></div>
       </div>
     </div>
   </section>
@@ -292,49 +292,46 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
           <p style="color:var(--muted);margin:0;font-size:14.5px;line-height:1.5">Veja seu arquétipo, seus pontos fortes, o que pode travar sua carreira e qual mentoria do ITB combina com você.</p>
           <div class="price-row"><span class="old">R$ 29,90</span><span class="now">R$ 5,60</span><span class="chip pix">Só no Pix</span></div>
           <div class="pixonly"><span class="chip">✓ Liberação imediata</span><span class="chip">✓ Sem cartão</span><span class="chip">✓ Sem boleto</span></div>
-          <button class="btn green" id="unlockBtn">Liberar meu relatório — Pix R$ 5,60 no Mercado Pago</button>
-          <p class="fine">Na próxima tela você abre o checkout do Mercado Pago (só Pix, sem cartão) e esta página aguarda a confirmação do Pix no servidor para liberar o relatório.</p>
+          <button class="btn green" id="unlockBtn">Liberar meu relatório — Pix R$ 5,60</button>
+          <p class="fine">Na próxima tela você gera o Pix de R$ 5,60 aqui mesmo, sem sair da página e sem login: paga com o QR Code ou o código copia e cola no app do seu banco, e o relatório libera automaticamente quando o Pix é confirmado.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PIX / MERCADO PAGO -->
+  <!-- PIX DIRETO -->
   <section class="screen" id="s-pix">
     <div class="card pix-card">
-      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago</span>
+      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix</span>
       <h2 style="margin:12px 0 4px;font-size:26px;letter-spacing:-.02em">Libere seu relatório por R$ 5,60</h2>
-      <p style="color:var(--muted);margin:0;line-height:1.55">Só Pix, sem cartão e sem boleto. O botão abaixo pede ao <b>servidor do quiz</b> a criação do checkout do Mercado Pago desta tentativa e abre o pagamento em nova aba. Depois, esta página pergunta ao servidor a cada poucos segundos se o Pix já foi confirmado: quando o servidor confirma, o relatório é liberado automaticamente aqui, sem pagar de novo.</p>
+      <p style="color:var(--muted);margin:0;line-height:1.55">Só Pix, sem cartão e sem boleto — e <b>sem sair desta página</b>: nada de login no Mercado Pago. Ao tocar no botão, geramos um Pix de verdade para esta tentativa e mostramos aqui mesmo o QR Code e o código copia e cola. Pague no app do seu banco e o relatório é liberado automaticamente nesta página assim que o Pix for confirmado.</p>
 
       <div class="mp-box">
-        <h3>Checkout do Mercado Pago — confirmação pelo servidor</h3>
-        <p><b>R$ 5,60 • Só Pix • Sem cartão</b><br>Ao clicar, o servidor do quiz cria o checkout desta tentativa no Mercado Pago e o pagamento abre em nova aba. Volte para esta aba: ela aguarda a confirmação do Pix no servidor e libera o relatório sozinha.</p>
-        <button class="btn green mp-link" id="mpCheckoutBtn" type="button">Pagar R$ 5,60 no Pix — abrir Mercado Pago</button>
+        <h3>Pix direto — QR Code e copia e cola aqui na página</h3>
+        <p><b>R$ 5,60 • ITB Learning</b><br>Só Pix, sem cartão. Você não sai desta página nem faz login em lugar nenhum: é só pagar o Pix no app do seu banco.</p>
+        <button class="btn green mp-link" id="pixCreateBtn" type="button">Pagar R$ 5,60 no Pix</button>
         <p class="pay-status hidden" id="payStatus" role="status" aria-live="polite"></p>
         <p class="error" id="payError" role="alert"></p>
-        <p class="mp-meta">Código desta tentativa: <b id="attemptCode">—</b><br>Servidor de confirmação: quiz-itb-servidor.onrender.com — na primeira chamada ele pode demorar até ~1 minuto para responder; a página mostra “conectando…” e tenta de novo sozinha.</p>
+
+        <div id="pixArea" class="hidden">
+          <p style="margin:16px 0 0;font-weight:800;font-size:16px">R$ 5,60 • ITB Learning</p>
+          <img class="qr" id="pixQrImg" alt="QR Code do Pix de R$ 5,60 para o ITB Learning" />
+          <p style="margin:0;font-size:13.5px;line-height:1.5" id="pixExpires"></p>
+          <label for="pixCode" style="text-align:left">Pix copia e cola</label>
+          <div class="codebox">
+            <input type="text" id="pixCode" readonly value="" aria-label="Código Pix copia e cola" />
+            <button class="copybtn" id="pixCopyBtn" type="button">Copiar código Pix</button>
+          </div>
+          <p class="pay-status" id="pixPollStatus" role="status" aria-live="polite">Aguardando o pagamento… verificamos a cada 5 segundos e o relatório libera sozinho quando o Pix for confirmado.</p>
+          <button class="btn" id="pixCheckBtn" type="button" style="margin-top:12px">Já paguei — verificar agora</button>
+          <button class="btn ghost hidden" id="pixNewBtn" type="button" style="margin-top:10px">Gerar um novo Pix</button>
+        </div>
+
+        <p class="mp-meta">Código desta tentativa: <b id="attemptCode">—</b><br>Servidor do Pix: quiz-itb-servidor.onrender.com — na primeira chamada ele pode demorar até ~1 minuto para responder; a página mostra “Gerando seu Pix…” e tenta de novo sozinha.</p>
       </div>
 
       <button class="btn ghost" id="backToLocked" style="margin-top:16px">← Voltar ao resultado borrado</button>
       <p class="fine">Tempo restante da oferta: <b id="timer2">09:59</b></p>
-    </div>
-  </section>
-
-  <!-- AGUARDANDO CONFIRMAÇÃO DO PIX -->
-  <section class="screen" id="s-waiting">
-    <div class="card waiting">
-      <div class="spinner" aria-hidden="true" id="waitSpinner"></div>
-      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago</span>
-      <h2 style="margin:12px 0 8px;font-size:26px;letter-spacing:-.02em" id="waitTitle">Aguardando confirmação do Pix</h2>
-      <p style="color:var(--muted);line-height:1.6;margin:0" id="waitText">O checkout do Mercado Pago abriu em uma nova aba. Pague o Pix de <b>R$ 5,60</b> lá e volte para esta aba — assim que o servidor confirmar o pagamento, seu relatório é liberado automaticamente aqui, sem pagar de novo.</p>
-      <p class="pay-status" id="waitStatus" role="status" aria-live="polite">Verificando o pagamento no servidor…</p>
-      <p class="mp-meta" style="text-align:center">Código da tentativa: <b id="waitAttempt">—</b></p>
-      <a class="btn green mp-link hidden" id="waitOpenCheckout" href="#" target="_blank" rel="noopener" style="margin-top:10px">Abrir o checkout do Mercado Pago →</a>
-      <div class="wait-actions">
-        <button class="btn" id="waitCheckBtn" type="button">Já paguei — verificar agora</button>
-        <button class="btn ghost" id="waitBackBtn" type="button">← Voltar à tela de pagamento</button>
-      </div>
-      <p class="fine">A verificação acontece a cada 5 segundos e para após 10 minutos; se isso acontecer, você pode tentar de novo sem refazer o quiz.</p>
     </div>
   </section>
 
@@ -362,7 +359,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     </div>
   </section>
 
-  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Quiz de arquétipos • Pix de R$ 5,60 no Mercado Pago (só Pix, sem cartão), com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor; liberação também pelo retorno aprovado do checkout (collection_status/status=approved + payment_id).</footer>
+  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Quiz de arquétipos • Pix direto de R$ 5,60 (só Pix, sem cartão), gerado nesta página com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor; liberação também pelo retorno aprovado do checkout (collection_status/status=approved + payment_id).</footer>
 </div>
 
 <script>
@@ -391,11 +388,11 @@ var SERVER_BASE="https://quiz-itb-servidor.onrender.com";
 var SERVER_UNLOCK_INFO=null;
 var pollTimer=null,pollStartedAt=0,pollInFlight=false;
 var state={idx:0,answers:[],scores:{A:0,E:0,N:0},name:"",email:"",winner:"A",attempt:"",seconds:599,timerId:null};
-var screens=["s-intro","s-quiz","s-analyzing","s-email","s-locked","s-pix","s-waiting","s-report","s-return"];
+var screens=["s-intro","s-quiz","s-analyzing","s-email","s-locked","s-pix","s-report","s-return"];
 function saveQuizState(){try{sessionStorage.setItem("itb-quiz-mp-state",JSON.stringify({name:state.name,email:state.email,scores:state.scores,answers:state.answers,winner:state.winner,attempt:state.attempt}));}catch(e){}}
 function loadQuizState(){try{var raw=sessionStorage.getItem("itb-quiz-mp-state");if(!raw)return false;var s=JSON.parse(raw);if(s.name)state.name=s.name;if(s.email)state.email=s.email;if(s.scores)state.scores=s.scores;if(s.answers)state.answers=s.answers;if(s.winner)state.winner=s.winner;if(s.attempt)state.attempt=s.attempt;return true;}catch(e){return false;}}
 function generateAttempt(){var chars="abcdefghijklmnopqrstuvwxyz0123456789";var s="";for(var i=0;i<8;i++){s+=chars.charAt(Math.floor(Math.random()*chars.length));}return "quiz-itb-learning-"+s;}
-function ensureAttempt(){if(!state.attempt||state.attempt.indexOf("quiz-itb-learning-")!==0){state.attempt=generateAttempt();}var el=document.getElementById("attemptCode");if(el)el.textContent=state.attempt;var w=document.getElementById("waitAttempt");if(w)w.textContent=state.attempt;return state.attempt;}
+function ensureAttempt(){if(!state.attempt||state.attempt.indexOf("quiz-itb-learning-")!==0){state.attempt=generateAttempt();}var el=document.getElementById("attemptCode");if(el)el.textContent=state.attempt;return state.attempt;}
 function hasQuizScores(){return (state.scores.A+state.scores.E+state.scores.N)>0;}
 function show(id){screens.forEach(function(s){document.getElementById(s).classList.toggle("active",s===id)});window.scrollTo({top:0,behavior:"smooth"});}
 function shuffleOpts(opts){var a=opts.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
@@ -484,64 +481,68 @@ function buildReport(){
 function setPayStatus(msg){var el=document.getElementById("payStatus");if(el){el.textContent=msg;el.classList.remove("hidden");}}
 function hidePayStatus(){var el=document.getElementById("payStatus");if(el)el.classList.add("hidden");}
 function setPayError(msg){var el=document.getElementById("payError");if(el){el.textContent=msg||"";el.style.display=msg?"block":"none";}}
-function startServerCheckout(){
- var btn=document.getElementById("mpCheckoutBtn");
+function createPix(){
+ var btn=document.getElementById("pixCreateBtn");
  if(!btn||btn.disabled)return;
  ensureAttempt();saveQuizState();setPayError("");
+ stopPolling();
+ var area=document.getElementById("pixArea");if(area)area.classList.add("hidden");
  var originalText=btn.textContent;
- btn.disabled=true;btn.textContent="Conectando ao servidor…";
+ btn.disabled=true;btn.textContent="Gerando seu Pix\u2026";
  var startedAt=Date.now();
- setPayStatus("Conectando ao servidor de confirmação… (0s) — no plano gratuito ele pode demorar até 1 minuto para acordar na primeira chamada. Não feche esta página.");
- var tick=setInterval(function(){var s=Math.round((Date.now()-startedAt)/1000);setPayStatus("Conectando ao servidor de confirmação… ("+s+"s) — no plano gratuito ele pode demorar até 1 minuto para acordar na primeira chamada. Não feche esta página.");},1000);
- var popup=null;try{popup=window.open("about:blank","_blank");}catch(e){}
+ setPayStatus("Gerando seu Pix\u2026 (0s) \u2014 o servidor pode demorar at\u00e9 1 minuto para acordar na primeira chamada. N\u00e3o feche esta p\u00e1gina.");
+ var tick=setInterval(function(){var s=Math.round((Date.now()-startedAt)/1000);setPayStatus("Gerando seu Pix\u2026 ("+s+"s) \u2014 o servidor pode demorar at\u00e9 1 minuto para acordar na primeira chamada. N\u00e3o feche esta p\u00e1gina.");},1000);
  function fail(msg){
    clearInterval(tick);
-   try{if(popup&&!popup.closed)popup.close();}catch(e){}
    btn.disabled=false;btn.textContent=originalText;hidePayStatus();setPayError(msg);
  }
  function attemptCreate(n){
    var ctrl=("AbortController" in window)?new AbortController():null;
    var to=null;if(ctrl){to=setTimeout(function(){try{ctrl.abort();}catch(e){}},70000);}
-   var opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({attempt:state.attempt})};
+   var opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({attempt:state.attempt,email:state.email})};
    if(ctrl)opts.signal=ctrl.signal;
-   fetch(SERVER_BASE+"/api/create-preference",opts)
-   .then(function(r){if(to)clearTimeout(to);return r.json().catch(function(){return {};}).then(function(data){if(!r.ok||!data.init_point){throw new Error((data&&data.error)?data.error:("HTTP "+r.status));}return data;});})
+   fetch(SERVER_BASE+"/api/create-pix",opts)
+   .then(function(r){if(to)clearTimeout(to);return r.json().catch(function(){return {};}).then(function(data){if(!r.ok||!data.qr_code||!data.qr_code_base64){throw new Error((data&&data.error)?data.error:("HTTP "+r.status));}return data;});})
    .then(function(data){
      clearInterval(tick);
-     btn.disabled=false;btn.textContent=originalText;hidePayStatus();
-     var opened=false;
-     try{if(popup&&!popup.closed){popup.location.replace(data.init_point);opened=true;}}catch(e){}
-     if(!opened){try{var w2=window.open(data.init_point,"_blank");opened=!!w2;}catch(e){}}
-     var link=document.getElementById("waitOpenCheckout");
-     if(link){link.href=data.init_point;link.classList.toggle("hidden",opened);}
-     showWaiting();
+     btn.disabled=false;btn.textContent=originalText;hidePayStatus();setPayError("");
+     showPix(data);
    })
    .catch(function(err){
      if(to)clearTimeout(to);
-     if(n<3){
-       setPayStatus("Conectando ao servidor de confirmação… tentando de novo (tentativa "+(n+2)+") — o servidor pode estar acordando, isso pode levar até ~1 minuto.");
+     if(n<2){
+       setPayStatus("Gerando seu Pix\u2026 tentando de novo (tentativa "+(n+2)+" de 3) \u2014 o servidor pode estar acordando, isso pode levar at\u00e9 ~1 minuto.");
        setTimeout(function(){attemptCreate(n+1);},4000);
      }else{
-       fail("Não conseguimos falar com o servidor de confirmação agora. Nenhum checkout foi aberto e nada foi cobrado. Confira sua conexão e toque no botão de pagar para tentar de novo.");
+       fail("N\u00e3o conseguimos gerar seu Pix agora. Nada foi cobrado. Confira sua conex\u00e3o e toque no bot\u00e3o de pagar para tentar de novo.");
      }
    });
  }
  attemptCreate(0);
 }
-function setWaitStatus(msg){var el=document.getElementById("waitStatus");if(el)el.textContent=msg;}
-function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
-function showWaiting(){
- ensureAttempt();
- var t=document.getElementById("waitTitle");if(t)t.textContent="Aguardando confirmação do Pix";
- var sp=document.getElementById("waitSpinner");if(sp)sp.style.display="";
- var wt=document.getElementById("waitText");if(wt)wt.innerHTML="O checkout do Mercado Pago abriu em uma nova aba. Pague o Pix de <b>R$ 5,60</b> lá e volte para esta aba — assim que o servidor confirmar o pagamento, seu relatório é liberado automaticamente aqui, sem pagar de novo.";
- var cb=document.getElementById("waitCheckBtn");if(cb){cb.disabled=false;cb.textContent="Já paguei — verificar agora";}
- show("s-waiting");
+function fmtExpiry(v){
+ if(!v)return "";
+ var d=new Date(v);
+ if(isNaN(d.getTime()))return "Este Pix expira em "+v+". Pague antes disso.";
+ return "Este Pix expira em "+d.toLocaleDateString("pt-BR")+" \u00e0s "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+". Pague antes disso.";
+}
+function showPix(data){
+ var img=document.getElementById("pixQrImg");
+ if(img)img.src="data:image/png;base64,"+data.qr_code_base64;
+ var code=document.getElementById("pixCode");
+ if(code)code.value=data.qr_code;
+ var exp=document.getElementById("pixExpires");
+ if(exp)exp.textContent=fmtExpiry(data.expires_at);
+ var nb=document.getElementById("pixNewBtn");if(nb)nb.classList.add("hidden");
+ var cb=document.getElementById("pixCheckBtn");if(cb){cb.disabled=false;cb.textContent="J\u00e1 paguei \u2014 verificar agora";}
+ var area=document.getElementById("pixArea");if(area)area.classList.remove("hidden");
+ setPixStatus("Pix gerado. Pague no app do seu banco \u2014 verificamos a cada 5 segundos e o relat\u00f3rio libera sozinho quando o Pix for confirmado.");
  startPolling();
 }
+function setPixStatus(msg){var el=document.getElementById("pixPollStatus");if(el)el.textContent=msg;}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
 function startPolling(){
  stopPolling();pollStartedAt=Date.now();
- setWaitStatus("Verificando o pagamento no servidor…");
  pollTimer=setInterval(checkStatus,5000);
 }
 function checkStatus(){
@@ -555,9 +556,9 @@ function checkStatus(){
    if(data&&data.unlocked){onServerUnlock(data);return;}
    var remain=Math.max(0,Math.round((600000-(Date.now()-pollStartedAt))/1000));
    var mm=Math.floor(remain/60),ss=remain%60;
-   setWaitStatus("Pagamento ainda não confirmado. Verificando de novo a cada 5 segundos… (tempo restante de espera: "+mm+"min "+(ss<10?"0":"")+ss+"s)");
+   setPixStatus("Pagamento ainda n\u00e3o confirmado. Verificando de novo a cada 5 segundos\u2026 (tempo restante de espera: "+mm+"min "+(ss<10?"0":"")+ss+"s)");
  })
- .catch(function(){pollInFlight=false;setWaitStatus("Verificando o pagamento no servidor… (o servidor pode estar acordando; seguimos tentando a cada 5 segundos)");});
+ .catch(function(){pollInFlight=false;setPixStatus("Verificando o pagamento no servidor\u2026 (o servidor pode estar acordando; seguimos tentando a cada 5 segundos)");});
 }
 function onServerUnlock(data){
  stopPolling();
@@ -567,11 +568,9 @@ function onServerUnlock(data){
 }
 function pollTimeout(){
  stopPolling();
- var t=document.getElementById("waitTitle");if(t)t.textContent="Ainda não confirmamos seu Pix";
- var sp=document.getElementById("waitSpinner");if(sp)sp.style.display="none";
- var wt=document.getElementById("waitText");if(wt)wt.innerHTML="Passaram 10 minutos e o servidor ainda não confirmou este Pix. Se você já pagou, toque em <b>verificar de novo</b> para conferir mais uma vez. Se ainda não pagou, volte à tela de pagamento e tente de novo — sem refazer o quiz.";
- setWaitStatus("Tempo de espera esgotado (10 minutos). Você pode verificar de novo ou tentar outro pagamento.");
- var cb=document.getElementById("waitCheckBtn");if(cb){cb.disabled=false;cb.textContent="Verificar de novo";}
+ setPixStatus("Passaram 10 minutos e o servidor ainda n\u00e3o confirmou este Pix. Se voc\u00ea j\u00e1 pagou, toque em verificar de novo. Se ainda n\u00e3o pagou ou o Pix expirou, gere um novo Pix abaixo \u2014 sem refazer o quiz e sem pagar de novo pelo mesmo relat\u00f3rio.");
+ var cb=document.getElementById("pixCheckBtn");if(cb){cb.disabled=false;cb.textContent="Verificar de novo";}
+ var nb=document.getElementById("pixNewBtn");if(nb)nb.classList.remove("hidden");
 }
 function checkMpReturn(){
  try{
@@ -635,15 +634,25 @@ document.getElementById("emailForm").addEventListener("submit",function(e){
  state.name=name;state.email=email;buildLocked();startTimer();show("s-locked");
 });
 document.getElementById("unlockBtn").addEventListener("click",function(){ensureAttempt();saveQuizState();show("s-pix");});
-var mpBtn=document.getElementById("mpCheckoutBtn");
-if(mpBtn){mpBtn.addEventListener("click",function(){startServerCheckout();});}
-var waitCheckBtn=document.getElementById("waitCheckBtn");
-if(waitCheckBtn){waitCheckBtn.addEventListener("click",function(){
- if(!pollTimer){showWaiting();}
+var pixBtn=document.getElementById("pixCreateBtn");
+if(pixBtn){pixBtn.addEventListener("click",function(){createPix();});}
+var pixCheckBtn=document.getElementById("pixCheckBtn");
+if(pixCheckBtn){pixCheckBtn.addEventListener("click",function(){
+ if(!pollTimer){startPolling();}
  checkStatus();
 });}
-var waitBackBtn=document.getElementById("waitBackBtn");
-if(waitBackBtn){waitBackBtn.addEventListener("click",function(){stopPolling();ensureAttempt();show("s-pix");});}
+var pixNewBtn=document.getElementById("pixNewBtn");
+if(pixNewBtn){pixNewBtn.addEventListener("click",function(){stopPolling();createPix();});}
+var pixCopyBtn=document.getElementById("pixCopyBtn");
+if(pixCopyBtn){pixCopyBtn.addEventListener("click",function(){
+ var code=document.getElementById("pixCode");
+ var done=function(){pixCopyBtn.textContent="C\u00f3digo copiado!";setTimeout(function(){pixCopyBtn.textContent="Copiar c\u00f3digo Pix";},2500);};
+ if(code){code.focus();code.select();try{code.setSelectionRange(0,code.value.length);}catch(e){}}
+ var val=code?code.value:"";
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+   navigator.clipboard.writeText(val).then(done).catch(function(){try{document.execCommand("copy");}catch(e){}done();});
+ }else{try{document.execCommand("copy");}catch(e){}done();}
+});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollTimer)checkStatus();});
 var returnViewBtn=document.getElementById("returnViewBtn");
 if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{show("s-pix");}});}
