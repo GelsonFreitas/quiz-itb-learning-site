@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Quiz ITB Learning — Teste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eaf1ff; --bg2:#f6f9ff; --card:#ffffff; --ink:#0d1b33; --muted:#5a6b8a; --line:#dbe6f8;
+  --navy:#0a2a6b; --navy2:#0e3a94; --blue:#164fd6; --blue-soft:#e3ecff; --green:#00a859; --green-dark:#007a3f;
+  --pix:#32bcad; --amber:#ff9f1a; --radius:20px; --shadow:0 10px 30px rgba(10,42,107,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0b1426; --bg2:#0f1d3a; --card:#13233f; --ink:#eef3ff; --muted:#a9b8d6; --line:#23365c; --blue-soft:#1b3260; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Archivo",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 55%,var(--bg) 100%);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button,[role="button"],input:not([type="checkbox"]){min-height:48px}
+a{min-height:36px;display:inline-flex;align-items:center}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 40px}
+.testbar{position:sticky;top:0;z-index:20;background:#0a2a6b;color:#fff;text-align:center;font-size:13px;font-weight:700;letter-spacing:.02em;padding:10px 14px}
+.testbar span{opacity:.85;font-weight:600}
+.brand{display:flex;align-items:center;justify-content:space-between;padding:16px 2px 8px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em}
+.logo-mark{width:54px;height:44px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px;line-height:1.05;text-align:center;font-weight:900;padding:4px 2px;overflow:visible;flex:0 0 54px}
+.logo small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.pill{font-size:12px;font-weight:800;background:#fff;border:1px solid var(--line);color:var(--navy);padding:8px 12px;border-radius:999px}
+@media(prefers-color-scheme:dark){.pill{background:var(--card);color:#fff}}
+.toast{margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:0 4px 14px rgba(10,42,107,.06);min-height:48px}
+.toast b{white-space:nowrap}
+.flag{margin-left:auto;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.screen{display:none}
+.screen.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.active{animation:none}}
+
+/* INTRO */
+.hero{padding:28px 22px 22px;text-align:center;margin-top:14px}
+.hero h1{font-size:34px;line-height:1.05;letter-spacing:-.03em;margin:10px 0 12px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--muted);font-size:16px;line-height:1.55;margin:0 auto;max-width:420px}
+.eyebrow{display:inline-flex;gap:6px;align-items:center;background:var(--blue-soft);color:var(--navy2);font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+@media(prefers-color-scheme:dark){.eyebrow{color:#cfe0ff}}
+.arch-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:20px 0 6px}
+.arch-mini{border:1.5px solid var(--line);border-radius:16px;padding:14px 8px 12px;text-align:center;background:var(--bg2)}
+.arch-mini .icon{font-size:26px;line-height:1}
+.arch-mini strong{display:block;font-size:13.5px;margin-top:8px;line-height:1.2}
+.arch-mini span{font-size:12px;color:var(--muted);font-weight:700}
+.meta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px;font-weight:700;margin:16px 0 18px}
+.btn{width:100%;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:17px;padding:16px 18px;cursor:pointer;box-shadow:0 8px 20px rgba(22,79,214,.28)}
+.btn:active{transform:scale(.99)}
+.btn.green{background:var(--green)} .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+@media(prefers-color-scheme:dark){.btn.ghost{color:#fff}}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
+.how{margin-top:14px;padding:18px 20px}
+.how h3{margin:0 0 12px;font-size:15px}
+.steps{display:grid;gap:12px}
+.steps div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.45}
+.num{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+
+/* PROGRESS */
+.progress-wrap{margin-top:16px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.progress-top button{background:none;border:0;color:var(--muted);font-weight:800;cursor:pointer;min-height:36px;padding:6px 8px}
+.bar{height:10px;background:#d9e4f7;border-radius:999px;overflow:hidden}
+@media(prefers-color-scheme:dark){.bar{background:#22345c}}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px;transition:width .35s ease;width:0%}
+
+/* QUIZ */
+.quiz-card{margin-top:12px;padding:22px 20px 20px}
+.quiz-card h2{font-size:22px;line-height:1.25;letter-spacing:-.02em;margin:6px 0 6px}
+.quiz-card p.sub{color:var(--muted);margin:0 0 18px;font-size:14.5px;line-height:1.5}
+.options{display:grid;gap:10px}
+.opt{width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:700;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.opt:hover{border-color:var(--blue)}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft);outline:2px solid rgba(22,79,214,.18)}
+.opt .letter{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px}
+@media(prefers-color-scheme:dark){.opt .letter{background:#0f1d3a}}
+.opt.selected .letter{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ANALYZING */
+.analyzing{padding:36px 22px;text-align:center;margin-top:16px}
+.spinner{width:56px;height:56px;border-radius:50%;border:6px solid var(--line);border-top-color:var(--blue);margin:0 auto 18px;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation-duration:2.5s}}
+.checklist{max-width:340px;margin:18px auto 0;text-align:left;display:grid;gap:10px;font-size:14.5px;font-weight:700}
+.checklist div{opacity:.35;display:flex;gap:10px;align-items:center}
+.checklist div.done{opacity:1;color:var(--green-dark)}
+@media(prefers-color-scheme:dark){.checklist div.done{color:#4ade80}}
+
+/* EMAIL */
+.email-card{padding:24px 22px;margin-top:14px}
+.email-card h2{margin:8px 0 8px;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.email-card p{color:var(--muted);line-height:1.55;margin:0 0 18px}
+label{font-size:13px;font-weight:800;display:block;margin:14px 0 7px}
+input[type="text"],input[type="email"]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px 14px;background:var(--bg2);color:var(--ink);font-size:16px;outline:none}
+input:focus{border-color:var(--blue)}
+.error{color:#c0392b;font-size:13px;font-weight:700;margin-top:8px;display:none}
+
+/* RESULT LOCKED */
+.expire{text-align:center;margin-top:14px;padding:14px}
+.expire p{margin:0;font-size:14.5px;color:var(--muted)}
+.expire p b{color:var(--navy2)}
+@media(prefers-color-scheme:dark){.expire p b{color:#9db9ff}}
+.timer{font-size:34px;font-weight:900;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.trio{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;align-items:end;margin-top:14px}
+.person{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-align:center}
+.person .label{font-weight:900;font-size:13px;padding:10px 6px 8px;color:var(--navy2)}
+@media(prefers-color-scheme:dark){.person .label{color:#cfe0ff}}
+.person .face{height:132px;display:grid;place-items:center;font-size:44px}
+.person.center .face{height:164px;background:var(--navy);color:#fff;position:relative}
+.person .name{font-size:12.5px;font-weight:700;color:var(--muted);background:var(--bg2);padding:8px 6px;border-radius:999px;margin:0 10px 12px}
+.person.center{box-shadow:var(--shadow);transform:translateY(-4px)}
+.blur-wrap{position:relative;margin-top:16px;overflow:hidden}
+.blurred{filter:blur(7px);user-select:none;pointer-events:none;padding:20px}
+.blurred h3{margin:0 0 10px}
+.blurred p,.blurred li{font-size:14.5px;line-height:1.6;color:var(--muted)}
+.lock-overlay{position:absolute;inset:0;display:grid;place-items:end center;padding:18px;background:linear-gradient(180deg,transparent 30%,rgba(234,241,255,.92) 78%)}
+@media(prefers-color-scheme:dark){.lock-overlay{background:linear-gradient(180deg,transparent 30%,rgba(11,20,38,.94) 78%)}}
+.lock-box{text-align:center;width:100%}
+.lock-box .big{font-size:24px;font-weight:900;letter-spacing:-.02em;line-height:1.2;margin-bottom:8px}
+.price-row{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0}
+.old{color:var(--muted);text-decoration:line-through;font-weight:700}
+.now{font-size:28px;font-weight:900;color:var(--green-dark)}
+@media(prefers-color-scheme:dark){.now{color:#4ade80}}
+.pixonly{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.chip{font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);padding:7px 10px;border-radius:999px}
+.chip.pix{background:#e6f7f4;border-color:#bfe9e1;color:#0a6b5e}
+@media(prefers-color-scheme:dark){.chip.pix{background:#12332e;color:#7ee8d8}}
+
+/* PIX */
+.pix-card{padding:22px;margin-top:14px;text-align:center}
+.qr{width:210px;height:210px;margin:16px auto;border:2px solid var(--ink);border-radius:12px;background:#fff;padding:10px}
+.qr canvas{width:100%;height:100%;image-rendering:pixelated}
+.codebox{display:flex;gap:8px;margin-top:12px}
+.codebox input{flex:1;font-size:12px;min-width:0}
+.copybtn{flex:0 0 auto;border:0;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;padding:0 16px;cursor:pointer}
+.status{margin-top:14px;background:#fff8e6;border:1px solid #ffe1a3;color:#7a5200;border-radius:12px;padding:12px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:left}
+@media(prefers-color-scheme:dark){.status{background:#2a2110;color:#ffd98a;border-color:#5a4512}}
+
+/* REPORT */
+.report{padding:24px 22px;margin-top:14px}
+.report h2{font-size:28px;letter-spacing:-.02em;line-height:1.1;margin:8px 0}
+.report h3{margin:22px 0 8px;font-size:16px}
+.report p,.report li{line-height:1.65;color:#33415e;font-size:15px}
+@media(prefers-color-scheme:dark){.report p,.report li{color:#c2cfe8}}
+.score{margin:10px 0}
+.score-row{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+.score-bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.score-bar i{display:block;height:100%;background:var(--blue)}
+.tag{display:inline-block;background:var(--blue-soft);color:var(--navy2);font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px}
+@media(prefers-color-scheme:dark){.tag{color:#cfe0ff}}
+.mentor{border:1.5px dashed #9db9ff;border-radius:14px;padding:16px;background:var(--bg2);margin-top:16px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;padding:22px 10px 0}
+.hidden{display:none !important}
+.return-banner{margin-top:14px;border:1.5px solid #ffe1a3;background:#fff8e6;color:#5c4300;border-radius:16px;padding:16px;text-align:left}
+@media(prefers-color-scheme:dark){.return-banner{background:#2a2110;color:#ffd98a;border-color:#5a4512}}
+.return-banner h3{margin:0 0 6px;font-size:16px}
+.return-banner p{margin:0;line-height:1.55;font-size:14px}
+.mp-box{margin-top:16px;border:1.5px solid #bfe9e1;background:#eefaf7;border-radius:16px;padding:16px;text-align:left}
+@media(prefers-color-scheme:dark){.mp-box{background:#102a26;border-color:#1f4a42;color:#d6ffef}}
+.mp-box h3{margin:0 0 6px;font-size:16px}
+.mp-box p{margin:0 0 10px;line-height:1.55;font-size:14px;color:inherit}
+.mp-link{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.mp-meta{font-size:12px;word-break:break-all;line-height:1.5;opacity:.85;margin-top:10px}
+.pay-status{margin-top:12px;font-size:13.5px;font-weight:700;line-height:1.5;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:left}
+.waiting{padding:32px 22px;text-align:center;margin-top:14px}
+.waiting .pay-status{text-align:center}
+.wait-actions{display:grid;gap:10px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="testbar">🧪 VERSÃO DE TESTE — PROTÓTIPO <span>• Pix de R$ 5,60 via Mercado Pago • Liberação automática após confirmação do Pix no servidor • Retorno do checkout mantido como alternativa de teste</span></div>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="logo"><div class="logo-mark">ITB<br><span style="font-size:7.5px;letter-spacing:.04em">LEARNING</span></div><div>ITB Learning<small>Quiz de Arquétipos</small></div></div>
+    <div class="pill">⏱ 3 min • 12 perguntas</div>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"><span id="toastText"><b>Exemplo simulado:</b>&nbsp; uma pessoa acabou de descobrir o arquétipo dela!</span><span class="flag">🇧🇷</span></div>
+
+  <!-- RETORNO MERCADO PAGO -->
+  <div class="return-banner hidden" id="returnBanner" role="status" aria-live="polite">
+    <h3 id="returnBannerTitle">Retorno do Mercado Pago detectado — teste</h3>
+    <p id="returnBannerText">Verificando os parâmetros de retorno…</p>
+  </div>
+
+  <!-- INTRO -->
+  <section class="screen active" id="s-intro">
+    <div class="card hero">
+      <span class="eyebrow">✦ Teste de personalidade profissional</span>
+      <h1>Descubra seu <em>arquétipo</em> profissional</h1>
+      <p>Você pensa como quem analisa dados, como quem organiza e lidera, ou como quem negocia e vende? Responda com sinceridade — não existe resposta certa.</p>
+      <div class="arch-grid">
+        <div class="arch-mini"><div class="icon">📊</div><strong>O Analista</strong><span>Dados</span></div>
+        <div class="arch-mini"><div class="icon">♟️</div><strong>O Estrategista</strong><span>Gestão</span></div>
+        <div class="arch-mini"><div class="icon">🤝</div><strong>O Negociador</strong><span>Vendas</span></div>
+      </div>
+      <div class="meta"><span>✓ 12 perguntas</span><span>✓ Resultado na hora</span><span>✓ Relatório completo</span></div>
+      <button class="btn" id="startBtn">Começar o teste →</button>
+      <p class="fine">Ao continuar, você entra no funil de teste do ITB Learning. Esta é uma versão pública de demonstração.</p>
+    </div>
+    <div class="card how">
+      <h3>Como funciona</h3>
+      <div class="steps">
+        <div><span class="num">1</span><span><b>Responda às 12 perguntas</b> escolhendo a opção mais parecida com você.</span></div>
+        <div><span class="num">2</span><span><b>Informe seu e-mail</b> para gerar seu relatório personalizado.</span></div>
+        <div><span class="num">3</span><span><b>Libere o relatório por Pix de R$ 5,60 no Mercado Pago</b> — só Pix, sem cartão. O servidor do quiz confirma o Pix aprovado e libera o relatório automaticamente nesta página; o retorno do checkout continua valendo como alternativa nesta versão de teste.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="s-quiz">
+    <div class="progress-wrap">
+      <div class="progress-top"><button id="backBtn">← Voltar</button><span id="qCounter">Pergunta 1 de 12</span><span id="qPct">0%</span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="card quiz-card">
+      <span class="tag" id="qTag">Pergunta 1</span>
+      <h2 id="qText"></h2>
+      <p class="sub">Escolha a opção que mais combina com você hoje.</p>
+      <div class="options" id="options"></div>
+    </div>
+  </section>
+
+  <!-- ANALYZING -->
+  <section class="screen" id="s-analyzing">
+    <div class="card analyzing">
+      <div class="spinner" aria-hidden="true"></div>
+      <h2 style="margin:0;font-size:24px;letter-spacing:-.02em">Analisando suas respostas…</h2>
+      <p style="color:var(--muted);line-height:1.55">Estamos cruzando seu perfil com os três arquétipos do ITB Learning.</p>
+      <div class="checklist" id="checklist">
+        <div data-step="0">✓ Padrão de decisão identificado</div>
+        <div data-step="1">✓ Afinidade com Dados, Gestão e Vendas calculada</div>
+        <div data-step="2">✓ Arquétipo principal definido</div>
+        <div data-step="3">✓ Relatório personalizado gerado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMAIL -->
+  <section class="screen" id="s-email">
+    <div class="progress-wrap"><div class="progress-top"><span>Quase lá</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></div>
+    <div class="card email-card">
+      <span class="eyebrow">Seu relatório está pronto</span>
+      <h2>Para onde enviamos seu resultado?</h2>
+      <p>Informe seu nome e e-mail para ver seu arquétipo. Nesta versão de teste, nada é enviado de verdade — os dados ficam só nesta tela.</p>
+      <form id="emailForm" novalidate>
+        <label for="nameInput">Seu nome</label>
+        <input type="text" id="nameInput" placeholder="Ex.: Maria Silva" autocomplete="name" />
+        <label for="emailInput">Seu e-mail</label>
+        <input type="email" id="emailInput" placeholder="voce@email.com" autocomplete="email" inputmode="email" />
+        <div class="error" id="emailError">Confira seu nome e um e-mail válido para continuar.</div>
+        <button class="btn" type="submit" style="margin-top:18px">Ver meu arquétipo →</button>
+      </form>
+      <p class="fine">Sem spam. Você recebe apenas o relatório e conteúdos do ITB Learning.</p>
+    </div>
+  </section>
+
+  <!-- RESULT LOCKED -->
+  <section class="screen" id="s-locked">
+    <div class="card expire">
+      <p>Seu <b>Relatório de Personalidade</b> expira em</p>
+      <div class="timer" id="timer">09:59</div>
+    </div>
+
+    <div class="trio" aria-hidden="true">
+      <div class="person"><div class="label" id="side1Label">O Estrategista</div><div class="face" id="side1Face">♟️</div><div class="name" id="side1Name">Gestão</div></div>
+      <div class="person center"><div class="label">???</div><div class="face"><span style="font-size:64px">👤</span></div><div class="name" id="youName">Você</div></div>
+      <div class="person"><div class="label" id="side2Label">O Negociador</div><div class="face" id="side2Face">🤝</div><div class="name" id="side2Name">Vendas</div></div>
+    </div>
+
+    <h2 style="text-align:center;font-size:30px;letter-spacing:-.02em;line-height:1.15;margin:20px 0 4px">Seu <span style="color:var(--blue)">Arquétipo</span><br>está Pronto</h2>
+    <p style="text-align:center;color:var(--muted);margin:0" id="lockedSub">Descobrimos seu perfil dominante entre Dados, Gestão e Vendas.</p>
+
+    <div class="card blur-wrap">
+      <div class="blurred" id="blurredPreview"></div>
+      <div class="lock-overlay">
+        <div class="lock-box">
+          <div class="big">🔒 Relatório bloqueado</div>
+          <p style="color:var(--muted);margin:0;font-size:14.5px;line-height:1.5">Veja seu arquétipo, seus pontos fortes, o que pode travar sua carreira e qual mentoria do ITB combina com você.</p>
+          <div class="price-row"><span class="old">R$ 29,90</span><span class="now">R$ 5,60</span><span class="chip pix">Só no Pix</span></div>
+          <div class="pixonly"><span class="chip">✓ Liberação imediata</span><span class="chip">✓ Sem cartão</span><span class="chip">✓ Sem boleto nesta versão</span></div>
+          <button class="btn green" id="unlockBtn">Liberar meu relatório — Pix R$ 5,60 no Mercado Pago</button>
+          <p class="fine">Protótipo de teste: na próxima tela você abre o checkout do Mercado Pago (só Pix, sem cartão) e esta página aguarda a confirmação do Pix no servidor para liberar o relatório — ou você pode simular a aprovação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIX / MERCADO PAGO -->
+  <section class="screen" id="s-pix">
+    <div class="card pix-card">
+      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago • Teste</span>
+      <h2 style="margin:12px 0 4px;font-size:26px;letter-spacing:-.02em">Libere seu relatório por R$ 5,60</h2>
+      <p style="color:var(--muted);margin:0;line-height:1.55">Só Pix, sem cartão e sem boleto. O botão abaixo pede ao <b>servidor do quiz</b> a criação do checkout do Mercado Pago desta tentativa e abre o pagamento em nova aba. Depois, esta página pergunta ao servidor a cada poucos segundos se o Pix já foi confirmado: quando o servidor confirma, o relatório borrado é liberado automaticamente aqui, sem pagar de novo. Se você voltar do checkout com retorno aprovado, a liberação por retorno continua valendo como alternativa de teste.</p>
+
+      <div class="mp-box">
+        <h3>🧪 Checkout do Mercado Pago — confirmação pelo servidor</h3>
+        <p><b>R$ 5,60 • Só Pix • Sem cartão</b><br>Ao clicar, o servidor do quiz cria o checkout desta tentativa no Mercado Pago e o pagamento abre em nova aba. Volte para esta aba: ela aguarda a confirmação do Pix no servidor e libera o relatório sozinha.</p>
+        <button class="btn green mp-link" id="mpCheckoutBtn" type="button">Pagar R$ 5,60 no Pix — abrir Mercado Pago →</button>
+        <p class="pay-status hidden" id="payStatus" role="status" aria-live="polite"></p>
+        <p class="error" id="payError" role="alert"></p>
+        <p class="mp-meta">Código desta tentativa: <b id="attemptCode">—</b><br>Servidor de confirmação: quiz-itb-servidor.onrender.com — no plano gratuito ele pode demorar até ~1 minuto para acordar na primeira chamada; a página mostra “conectando…” e tenta de novo sozinha, sem dar erro logo de cara.</p>
+        <p style="margin:0;font-size:13px;line-height:1.5"><b>Aviso de teste:</b> esta é uma versão de teste do funil. A liberação principal é a confirmação do Pix no servidor (o Mercado Pago avisa o servidor, que confere o pagamento antes de liberar). A liberação pelos parâmetros de retorno do checkout continua apenas como alternativa de teste.</p>
+      </div>
+
+      <div style="margin:18px 0 6px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Ou teste sem sair da página</div>
+      <div class="qr"><canvas id="qrCanvas" width="190" height="190" aria-label="QR Code Pix de demonstração"></canvas></div>
+      <div style="font-weight:900;font-size:22px">R$ 5,60 <span style="font-size:13px;color:var(--muted);font-weight:700">• ITB Learning • Teste</span></div>
+      <div class="codebox">
+        <input type="text" id="pixCode" readonly value="00020101021226880014br.gov.bcb.pix0136TESTE-ITB-QUIZ-5605204000053039865405.605802BR5913ITB LEARNING6009SAO PAULO62090505TESTE6304A1B2" aria-label="Código Pix copia e cola de teste" />
+        <button class="copybtn" id="copyBtn">Copiar</button>
+      </div>
+      <p class="fine" id="copyMsg" style="min-height:18px"></p>
+      <div class="status">⚠️ <b>Protótipo de teste:</b> o QR Code e o código acima são fictícios — não faça Pix real para eles. Para o pagamento de verdade nesta versão de teste, use o botão do Mercado Pago acima (com confirmação pelo servidor). Para testar rápido sem sair, use “simular aprovação” abaixo. Nenhum valor é cobrado de verdade nesta versão de teste pela simulação.</div>
+      <button class="btn" id="simulateBtn" style="margin-top:16px">Já paguei — simular aprovação (teste)</button>
+      <button class="btn ghost" id="backToLocked" style="margin-top:10px">← Voltar ao resultado borrado</button>
+      <p class="fine">Tempo restante da oferta: <b id="timer2">09:59</b> • Versão de teste — protótipo, com confirmação do Pix no servidor e retorno do checkout como alternativa.</p>
+    </div>
+  </section>
+
+  <!-- AGUARDANDO CONFIRMAÇÃO DO PIX -->
+  <section class="screen" id="s-waiting">
+    <div class="card waiting">
+      <div class="spinner" aria-hidden="true" id="waitSpinner"></div>
+      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago • Teste</span>
+      <h2 style="margin:12px 0 8px;font-size:26px;letter-spacing:-.02em" id="waitTitle">Aguardando confirmação do Pix</h2>
+      <p style="color:var(--muted);line-height:1.6;margin:0" id="waitText">O checkout do Mercado Pago abriu em uma nova aba. Pague o Pix de <b>R$ 5,60</b> lá e volte para esta aba — assim que o servidor confirmar o pagamento, seu relatório é liberado automaticamente aqui, sem pagar de novo.</p>
+      <p class="pay-status" id="waitStatus" role="status" aria-live="polite">Verificando o pagamento no servidor…</p>
+      <p class="mp-meta" style="text-align:center">Código da tentativa: <b id="waitAttempt">—</b></p>
+      <a class="btn green mp-link hidden" id="waitOpenCheckout" href="#" target="_blank" rel="noopener" style="margin-top:10px">Abrir o checkout do Mercado Pago →</a>
+      <div class="wait-actions">
+        <button class="btn" id="waitCheckBtn" type="button">Já paguei — verificar agora</button>
+        <button class="btn ghost" id="waitBackBtn" type="button">← Voltar à tela de pagamento</button>
+      </div>
+      <p class="fine">🧪 Versão de teste — protótipo. A verificação acontece a cada 5 segundos e para após 10 minutos; se isso acontecer, você pode tentar de novo sem refazer o quiz.</p>
+    </div>
+  </section>
+
+  <!-- RETORNO MERCADO PAGO -->
+  <section class="screen" id="s-return">
+    <div class="card" style="padding:24px 22px;margin-top:14px">
+      <span class="eyebrow">Retorno do Mercado Pago • Teste</span>
+      <h2 style="margin:10px 0 8px;font-size:26px;letter-spacing:-.02em;line-height:1.15" id="returnTitle">Voltamos do checkout</h2>
+      <p style="color:var(--muted);line-height:1.6;margin:0 0 12px" id="returnText">Verificando o retorno…</p>
+      <div class="status">⚠️ <b>Ligação de teste:</b> esta liberação acontece só porque a URL de retorno trouxe <b>collection_status=approved</b> ou <b>status=approved</b> com <b>payment_id</b>. Isso <b>não é uma confirmação segura no servidor</b> — uma página estática não valida o pagamento via webhook do Mercado Pago. Não use este retorno como prova definitiva de pagamento na versão de produção.</div>
+      <button class="btn green" id="returnViewBtn" style="margin-top:16px">Ver meu relatório liberado →</button>
+      <button class="btn ghost" id="returnRestartBtn" style="margin-top:10px">Refazer o teste</button>
+      <p class="fine">🧪 Versão de teste — protótipo. Nenhum valor é cobrado de verdade nesta versão pela simulação/retorno de teste.</p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="screen" id="s-report">
+    <div class="card report" id="reportCard"></div>
+    <div class="card" style="padding:18px 20px;margin-top:14px;text-align:center">
+      <h3 style="margin:0 0 6px">Quer dar o próximo passo?</h3>
+      <p style="color:var(--muted);line-height:1.55;margin:0 0 14px" id="mentorCtaText"></p>
+      <a class="btn" href="https://www.instagram.com/itb_learning" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;justify-content:center">Conhecer o ITB Learning no Instagram</a>
+      <button class="btn ghost" id="restartBtn" style="margin-top:10px">Refazer o teste</button>
+    </div>
+  </section>
+
+  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Versão pública de teste do quiz de arquétipos • Pix de R$ 5,60 no Mercado Pago (só Pix, sem cartão), com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor de confirmação; a liberação por retorno do checkout (collection_status/status=approved + payment_id) permanece como alternativa de teste. Simulação sem cobrança real nesta página.</footer>
+</div>
+
+<script>
+var QUESTIONS=[
+ {t:"Quando surge um problema no trabalho, você prefere…",o:[["Analisar os números antes de decidir","A"],["Criar um plano e organizar as etapas","E"],["Conversar e convencer as pessoas envolvidas","N"]]},
+ {t:"Diante de uma planilha cheia de dados, você…",o:[["Encontra padrões rapidinho","A"],["Organiza tudo por prioridade","E"],["Pensa em como apresentar aquilo para fechar negócio","N"]]},
+ {t:"Seu ponto forte em uma equipe é…",o:[["Precisão e lógica","A"],["Visão e planejamento","E"],["Comunicação e persuasão","N"]]},
+ {t:"Diante de uma meta difícil, você…",o:[["Quebra a meta em indicadores e mede o progresso","A"],["Monta uma estratégia passo a passo","E"],["Motiva o time e negocia os recursos que faltam","N"]]},
+ {t:"Qual dessas ferramentas mais te atrai?",o:[["Excel e Power BI","A"],["Agenda, checklists e processos","E"],["Apresentação, pitch e WhatsApp comercial","N"]]},
+ {t:"Em uma reunião, você costuma levar…",o:[["Dados e gráficos","A"],["Plano e prazos","E"],["Argumentos e exemplos que convencem","N"]]},
+ {t:"Quando uma tarefa atrasa, você…",o:[["Investiga a causa nos dados","A"],["Reorganiza prioridades e prazos","E"],["Fala com todo mundo para destravar","N"]]},
+ {t:"Você se sente mais realizado quando…",o:[["Descobre algo que ninguém viu nos números","A"],["Um plano seu funciona perfeitamente","E"],["Fecha uma venda ou um acordo importante","N"]]},
+ {t:"Você aprende melhor…",o:[["Testando, medindo e comparando","A"],["Com método e uma rotina clara","E"],["Na prática, conversando com pessoas","N"]]},
+ {t:"Se fosse empreender, seu foco natural seria…",o:[["Um produto guiado por dados","A"],["Uma operação bem organizada","E"],["Vendas e relacionamento com clientes","N"]]},
+ {t:"As pessoas te procuram para…",o:[["Resolver contas e análises","A"],["Organizar e decidir o próximo passo","E"],["Negociar e apresentar ideias","N"]]},
+ {t:"No futuro, você quer ser reconhecido como quem…",o:[["Domina dados","A"],["Lidera e organiza","E"],["Vende e influencia","N"]]}
+];
+var ARCH={
+ A:{name:"O Analista",area:"Dados",icon:"📊",mentor:"Mentoria de Análise de Dados (Excel e Power BI)",desc:"Você decide com base em evidências. Antes de agir, quer entender os números, comparar cenários e reduzir o achismo. É o perfil que enxerga o que está escondido nas planilhas e transforma dados em decisão.",strong:["Raciocínio lógico e atenção a detalhes","Facilidade para encontrar padrões e erros","Decisões mais seguras, baseadas em fatos"],watch:["Pode demorar a decidir esperando o dado perfeito","Precisa traduzir análises para quem não é técnico","Cuidado para não ficar só nos bastidores"],steps:["Dominar Excel além do básico: tabelas dinâmicas, PROCV/XLOOKUP e dashboards","Aprender Power BI para apresentar indicadores de forma visual","Montar um portfólio com 2 ou 3 análises reais"]},
+ E:{name:"O Estrategista",area:"Gestão",icon:"♟️",mentor:"Mentoria de Gestão Profissional e Organização",desc:"Você enxerga o todo. Gosta de planejar, priorizar e transformar bagunça em processo. É o perfil que faz o trabalho andar: define o próximo passo, organiza prazos e mantém a equipe no rumo.",strong:["Visão de conjunto e planejamento","Organização de tarefas, prazos e prioridades","Capacidade de transformar planos em rotina"],watch:["Pode travar tentando planejar tudo antes de começar","Precisa delegar sem querer controlar cada detalhe","Cuidado com excesso de reuniões e processos"],steps:["Adotar um método simples de prioridades para a semana","Organizar tarefas e prazos em uma ferramenta visual","Criar rituais curtos de acompanhamento com a equipe"]},
+ N:{name:"O Negociador",area:"Vendas",icon:"🤝",mentor:"Mentoria de Vendas",desc:"Você move pessoas. Comunica bem, lê o ambiente e sabe apresentar uma ideia até ela virar acordo. É o perfil que abre portas, constrói relacionamento e transforma conversa em resultado.",strong:["Comunicação clara e persuasiva","Facilidade para criar relacionamento e confiança","Foco em resultado e em fechar acordos"],watch:["Pode prometer além do que a operação entrega","Precisa registrar e acompanhar cada negociação","Cuidado para não depender só do carisma"],steps:["Estruturar um pitch curto para qualquer ideia ou produto","Organizar contatos e follow-ups em uma planilha simples","Praticar escuta ativa: perguntar mais, falar na medida"]}
+};
+var MP_EXTERNAL_REF="quiz-itb-learning-e4377ddf";
+var MP_RETURN_INFO=null;
+var SERVER_BASE="https://quiz-itb-servidor.onrender.com";
+var SERVER_UNLOCK_INFO=null;
+var pollTimer=null,pollStartedAt=0,pollInFlight=false;
+var state={idx:0,answers:[],scores:{A:0,E:0,N:0},name:"",email:"",winner:"A",attempt:"",seconds:599,timerId:null};
+var screens=["s-intro","s-quiz","s-analyzing","s-email","s-locked","s-pix","s-waiting","s-report","s-return"];
+function saveQuizState(){try{sessionStorage.setItem("itb-quiz-mp-state",JSON.stringify({name:state.name,email:state.email,scores:state.scores,answers:state.answers,winner:state.winner,attempt:state.attempt}));}catch(e){}}
+function loadQuizState(){try{var raw=sessionStorage.getItem("itb-quiz-mp-state");if(!raw)return false;var s=JSON.parse(raw);if(s.name)state.name=s.name;if(s.email)state.email=s.email;if(s.scores)state.scores=s.scores;if(s.answers)state.answers=s.answers;if(s.winner)state.winner=s.winner;if(s.attempt)state.attempt=s.attempt;return true;}catch(e){return false;}}
+function generateAttempt(){var chars="abcdefghijklmnopqrstuvwxyz0123456789";var s="";for(var i=0;i<8;i++){s+=chars.charAt(Math.floor(Math.random()*chars.length));}return "quiz-itb-learning-"+s;}
+function ensureAttempt(){if(!state.attempt||state.attempt.indexOf("quiz-itb-learning-")!==0){state.attempt=generateAttempt();}var el=document.getElementById("attemptCode");if(el)el.textContent=state.attempt;var w=document.getElementById("waitAttempt");if(w)w.textContent=state.attempt;return state.attempt;}
+function hasQuizScores(){return (state.scores.A+state.scores.E+state.scores.N)>0;}
+function show(id){screens.forEach(function(s){document.getElementById(s).classList.toggle("active",s===id)});window.scrollTo({top:0,behavior:"smooth"});}
+function shuffleOpts(opts){var a=opts.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function renderQ(){
+ var q=QUESTIONS[state.idx];
+ document.getElementById("qCounter").textContent="Pergunta "+(state.idx+1)+" de "+QUESTIONS.length;
+ var pct=Math.round((state.idx/QUESTIONS.length)*100);
+ document.getElementById("qPct").textContent=pct+"%";
+ document.getElementById("barFill").style.width=pct+"%";
+ document.getElementById("qTag").textContent="Pergunta "+(state.idx+1);
+ document.getElementById("qText").textContent=q.t;
+ var box=document.getElementById("options");box.innerHTML="";
+ var letters=["A","B","C"];
+ shuffleOpts(q.o).forEach(function(opt,i){
+   var b=document.createElement("button");b.className="opt";b.type="button";
+   b.innerHTML='<span class="letter">'+letters[i]+'</span><span></span>';
+   b.querySelector("span:last-child").textContent=opt[0];
+   b.addEventListener("click",function(){
+     document.querySelectorAll(".opt").forEach(function(x){x.classList.remove("selected")});
+     b.classList.add("selected");
+     setTimeout(function(){answer(opt[1]);},220);
+   });
+   box.appendChild(b);
+ });
+ document.getElementById("backBtn").style.visibility=state.idx===0?"hidden":"visible";
+}
+function answer(code){
+ state.answers.push(code);state.scores[code]++;
+ if(state.idx<QUESTIONS.length-1){state.idx++;renderQ();}
+ else{finishQuiz();}
+}
+function finishQuiz(){
+ show("s-analyzing");
+ var items=document.querySelectorAll("#checklist div");
+ items.forEach(function(el){el.classList.remove("done")});
+ items.forEach(function(el,i){setTimeout(function(){el.classList.add("done")},600*(i+1));});
+ setTimeout(function(){show("s-email");},2700);
+}
+function winnerKey(){
+ var best="A",max=-1;["A","E","N"].forEach(function(k){if(state.scores[k]>max){max=state.scores[k];best=k;}});
+ return best;
+}
+function fmt(s){var m=Math.floor(s/60),r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+function startTimer(){
+ if(state.timerId)clearInterval(state.timerId);
+ state.seconds=599;
+ var upd=function(){var t=fmt(state.seconds);document.getElementById("timer").textContent=t;document.getElementById("timer2").textContent=t;if(state.seconds>0)state.seconds--;};
+ upd();state.timerId=setInterval(upd,1000);
+}
+function buildLocked(){
+ state.winner=winnerKey(); saveQuizState();
+ var w=ARCH[state.winner];
+ var others=Object.keys(ARCH).filter(function(k){return k!==state.winner});
+ var s1=ARCH[others[0]],s2=ARCH[others[1]];
+ document.getElementById("side1Label").textContent=s1.name;document.getElementById("side1Face").textContent=s1.icon;document.getElementById("side1Name").textContent=s1.area;
+ document.getElementById("side2Label").textContent=s2.name;document.getElementById("side2Face").textContent=s2.icon;document.getElementById("side2Name").textContent=s2.area;
+ document.getElementById("youName").textContent=state.name?state.name.split(" ")[0]:"Você";
+ document.getElementById("blurredPreview").innerHTML="<h3>"+w.icon+" "+w.name+" — "+w.area+"</h3><p>"+w.desc+"</p><p><b>Seus pontos fortes:</b> "+w.strong.join(", ")+".</p><p><b>Mentoria recomendada:</b> "+w.mentor+".</p><ul><li>"+w.watch[0]+"</li><li>"+w.steps[0]+"</li></ul>";
+}
+function buildReport(){
+ if(!hasQuizScores()){state.scores={A:4,E:4,N:4};state.winner=winnerKey();}
+ var w=ARCH[state.winner];
+ var total=QUESTIONS.length;
+ function row(k){var a=ARCH[k];var pct=Math.round((state.scores[k]/total)*100);return '<div class="score"><div class="score-row"><span>'+a.icon+" "+a.name+" • "+a.area+'</span><span>'+pct+'%</span></div><div class="score-bar"><i style="width:'+pct+'%"></i></div></div>';}
+ var html="";
+ if(SERVER_UNLOCK_INFO){
+   html+='<div class="status" style="margin:0 0 16px"><b>✅ Pix confirmado no servidor — relatório liberado:</b> o servidor de confirmação conferiu o pagamento aprovado desta tentativa ('+SERVER_UNLOCK_INFO.attempt+(SERVER_UNLOCK_INFO.paymentId?', payment_id='+SERVER_UNLOCK_INFO.paymentId:"")+') e liberou seu resultado automaticamente, sem pagar de novo.<br><br>🧪 <b>Versão de teste:</b> protótipo do funil ITB Learning com Pix de R$ 5,60 no Mercado Pago, só Pix, sem cartão.</div>';
+ }
+ if(MP_RETURN_INFO){
+   html+='<div class="status" style="margin:0 0 16px"><b>✅ Retorno do Mercado Pago — relatório liberado (teste):</b> detectamos retorno aprovado para este link público do quiz (status=approved'+(MP_RETURN_INFO.paymentId?', payment_id='+MP_RETURN_INFO.paymentId:"")+', external_reference='+MP_EXTERNAL_REF+'). Seu resultado foi liberado automaticamente, sem pagar de novo.<br><br>⚠️ <b>Ligação de teste, não confirmação segura no servidor:</b> esta página estática liberou apenas pelos parâmetros da URL de retorno (collection_status/status). Ela não validou o pagamento num servidor/webhook do Mercado Pago. Mantenha o aviso de protótipo/teste — não use este retorno como prova definitiva de pagamento em produção.</div>';
+ }
+ html+='<span class="tag">✓ Relatório liberado — '+(SERVER_UNLOCK_INFO?"confirmação do Pix no servidor":MP_RETURN_INFO?"retorno Mercado Pago (teste)":"simulação de teste")+'</span>';
+ html+="<h2>"+w.icon+" "+(state.name?state.name.split(" ")[0]+", você é ":"Você é ")+"<br>"+w.name+"</h2>";
+ html+='<p style="margin:0;color:var(--muted);font-weight:700">Arquétipo ligado a '+w.area+" • "+w.mentor+"</p>";
+ html+="<p>"+w.desc+"</p>";
+ html+="<h3>Seu perfil em números</h3>"+row("A")+row("E")+row("N");
+ html+="<h3>Seus pontos fortes</h3><ul>"+w.strong.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+ html+="<h3>O que pode travar sua carreira</h3><ul>"+w.watch.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
+ html+="<h3>Seus próximos 3 passos</h3><ol>"+w.steps.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
+ html+='<div class="mentor"><b>Mentoria recomendada do ITB Learning</b><p style="margin:6px 0 0">'+w.mentor+". Mentorias práticas de até 2 meses, com casos e ações práticas, para você desenvolver a habilidade e ficar pronto para o mercado — ou se tornar um profissional mais capaz se já estiver nele.</p></div>";
+ html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado nesta versão de teste para '+(state.email||"seu e-mail")+'. '+(SERVER_UNLOCK_INFO?"Liberação após a confirmação do Pix no servidor de confirmação.":MP_RETURN_INFO?"Liberação por retorno do checkout do Mercado Pago (teste) — alternativa de teste, sem a confirmação do servidor.":"Pagamento simulado: nenhum valor foi cobrado.")+' 🧪 Protótipo/teste em todas as telas.</p>';
+ document.getElementById("reportCard").innerHTML=html;
+ document.getElementById("mentorCtaText").textContent="Seu perfil combina com a "+w.mentor+". Fale com o ITB Learning para conhecer os detalhes.";
+}
+function drawFakeQR(){
+ var c=document.getElementById("qrCanvas"),ctx=c.getContext("2d"),n=25,cell=c.width/n;
+ ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#111";
+ var seed=56012;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
+ for(var y=0;y<n;y++)for(var x=0;x<n;x++){if(rnd()>0.52)ctx.fillRect(x*cell,y*cell,cell,cell);}
+ ctx.fillStyle="#fff";
+ [[0,0],[n-7,0],[0,n-7]].forEach(function(p){ctx.fillRect(p[0]*cell-2,p[1]*cell-2,7*cell+4,7*cell+4);});
+ ctx.fillStyle="#111";
+ [[0,0],[n-7,0],[0,n-7]].forEach(function(p){ctx.fillRect(p[0]*cell,p[1]*cell,7*cell,7*cell);ctx.fillStyle="#fff";ctx.fillRect((p[0]+1)*cell,(p[1]+1)*cell,5*cell,5*cell);ctx.fillStyle="#111";ctx.fillRect((p[0]+2)*cell,(p[1]+2)*cell,3*cell,3*cell);});
+}
+/* ===== Ligação com o servidor de confirmação do Pix ===== */
+function setPayStatus(msg){var el=document.getElementById("payStatus");if(el){el.textContent=msg;el.classList.remove("hidden");}}
+function hidePayStatus(){var el=document.getElementById("payStatus");if(el)el.classList.add("hidden");}
+function setPayError(msg){var el=document.getElementById("payError");if(el){el.textContent=msg||"";el.style.display=msg?"block":"none";}}
+function startServerCheckout(){
+ var btn=document.getElementById("mpCheckoutBtn");
+ if(!btn||btn.disabled)return;
+ ensureAttempt();saveQuizState();setPayError("");
+ var originalText=btn.textContent;
+ btn.disabled=true;btn.textContent="Conectando ao servidor…";
+ var startedAt=Date.now();
+ setPayStatus("Conectando ao servidor de confirmação… (0s) — no plano gratuito ele pode demorar até 1 minuto para acordar na primeira chamada. Não feche esta página.");
+ var tick=setInterval(function(){var s=Math.round((Date.now()-startedAt)/1000);setPayStatus("Conectando ao servidor de confirmação… ("+s+"s) — no plano gratuito ele pode demorar até 1 minuto para acordar na primeira chamada. Não feche esta página.");},1000);
+ var popup=null;try{popup=window.open("about:blank","_blank");}catch(e){}
+ function fail(msg){
+   clearInterval(tick);
+   try{if(popup&&!popup.closed)popup.close();}catch(e){}
+   btn.disabled=false;btn.textContent=originalText;hidePayStatus();setPayError(msg);
+ }
+ function attemptCreate(n){
+   var ctrl=("AbortController" in window)?new AbortController():null;
+   var to=null;if(ctrl){to=setTimeout(function(){try{ctrl.abort();}catch(e){}},70000);}
+   var opts={method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({attempt:state.attempt})};
+   if(ctrl)opts.signal=ctrl.signal;
+   fetch(SERVER_BASE+"/api/create-preference",opts)
+   .then(function(r){if(to)clearTimeout(to);return r.json().catch(function(){return {};}).then(function(data){if(!r.ok||!data.init_point){throw new Error((data&&data.error)?data.error:("HTTP "+r.status));}return data;});})
+   .then(function(data){
+     clearInterval(tick);
+     btn.disabled=false;btn.textContent=originalText;hidePayStatus();
+     var opened=false;
+     try{if(popup&&!popup.closed){popup.location.replace(data.init_point);opened=true;}}catch(e){}
+     if(!opened){try{var w2=window.open(data.init_point,"_blank");opened=!!w2;}catch(e){}}
+     var link=document.getElementById("waitOpenCheckout");
+     if(link){link.href=data.init_point;link.classList.toggle("hidden",opened);}
+     showWaiting();
+   })
+   .catch(function(err){
+     if(to)clearTimeout(to);
+     if(n<3){
+       setPayStatus("Conectando ao servidor de confirmação… tentando de novo (tentativa "+(n+2)+") — o servidor pode estar acordando, isso pode levar até ~1 minuto.");
+       setTimeout(function(){attemptCreate(n+1);},4000);
+     }else{
+       fail("Não conseguimos falar com o servidor de confirmação agora. Nenhum checkout foi aberto e nada foi cobrado. Confira sua conexão e toque no botão de pagar para tentar de novo.");
+     }
+   });
+ }
+ attemptCreate(0);
+}
+function setWaitStatus(msg){var el=document.getElementById("waitStatus");if(el)el.textContent=msg;}
+function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function showWaiting(){
+ ensureAttempt();
+ var t=document.getElementById("waitTitle");if(t)t.textContent="Aguardando confirmação do Pix";
+ var sp=document.getElementById("waitSpinner");if(sp)sp.style.display="";
+ var wt=document.getElementById("waitText");if(wt)wt.innerHTML="O checkout do Mercado Pago abriu em uma nova aba. Pague o Pix de <b>R$ 5,60</b> lá e volte para esta aba — assim que o servidor confirmar o pagamento, seu relatório é liberado automaticamente aqui, sem pagar de novo.";
+ var cb=document.getElementById("waitCheckBtn");if(cb){cb.disabled=false;cb.textContent="Já paguei — verificar agora";}
+ show("s-waiting");
+ startPolling();
+}
+function startPolling(){
+ stopPolling();pollStartedAt=Date.now();
+ setWaitStatus("Verificando o pagamento no servidor…");
+ pollTimer=setInterval(checkStatus,5000);
+}
+function checkStatus(){
+ if(pollInFlight)return;
+ if(Date.now()-pollStartedAt>=600000){pollTimeout();return;}
+ pollInFlight=true;
+ fetch(SERVER_BASE+"/api/status?attempt="+encodeURIComponent(state.attempt))
+ .then(function(r){return r.json().catch(function(){return {};});})
+ .then(function(data){
+   pollInFlight=false;
+   if(data&&data.unlocked){onServerUnlock(data);return;}
+   var remain=Math.max(0,Math.round((600000-(Date.now()-pollStartedAt))/1000));
+   var mm=Math.floor(remain/60),ss=remain%60;
+   setWaitStatus("Pagamento ainda não confirmado. Verificando de novo a cada 5 segundos… (tempo restante de espera: "+mm+"min "+(ss<10?"0":"")+ss+"s)");
+ })
+ .catch(function(){pollInFlight=false;setWaitStatus("Verificando o pagamento no servidor… (o servidor pode estar acordando; seguimos tentando a cada 5 segundos)");});
+}
+function onServerUnlock(data){
+ stopPolling();
+ SERVER_UNLOCK_INFO={attempt:state.attempt,paymentId:(data&&data.payment_id)?String(data.payment_id):""};
+ saveQuizState();
+ buildReport();show("s-report");
+}
+function pollTimeout(){
+ stopPolling();
+ var t=document.getElementById("waitTitle");if(t)t.textContent="Ainda não confirmamos seu Pix";
+ var sp=document.getElementById("waitSpinner");if(sp)sp.style.display="none";
+ var wt=document.getElementById("waitText");if(wt)wt.innerHTML="Passaram 10 minutos e o servidor ainda não confirmou este Pix. Se você já pagou, toque em <b>verificar de novo</b> para conferir mais uma vez. Se ainda não pagou, volte à tela de pagamento e tente de novo — sem refazer o quiz.";
+ setWaitStatus("Tempo de espera esgotado (10 minutos). Você pode verificar de novo ou tentar outro pagamento.");
+ var cb=document.getElementById("waitCheckBtn");if(cb){cb.disabled=false;cb.textContent="Verificar de novo";}
+}
+function checkMpReturn(){
+ try{
+  var params=new URLSearchParams(window.location.search);
+  var status=(params.get("collection_status")||params.get("status")||"").toLowerCase().replace(/[^a-z_]/g,"");
+  var paymentId=(params.get("payment_id")||params.get("collection_id")||"").replace(/[^a-zA-Z0-9_-]/g,"");
+  var extRef=(params.get("external_reference")||MP_EXTERNAL_REF).replace(/[^a-zA-Z0-9_-]/g,"");
+  var prefId=(params.get("preference_id")||"").replace(/[^a-zA-Z0-9_-]/g,"");
+  if(!status && !paymentId) return false;
+  var banner=document.getElementById("returnBanner");
+  var bText=document.getElementById("returnBannerText");
+  var bTitle=document.getElementById("returnBannerTitle");
+  if(status==="approved" && paymentId){
+    MP_RETURN_INFO={status:status,paymentId:paymentId,externalReference:extRef,preferenceId:prefId};
+    var had=loadQuizState();
+    if(!had || !hasQuizScores()){
+      // Sem respostas guardadas nesta sessão (ex.: retorno abriu em outra aba): ainda libera a tela de retorno de teste para não pedir pagamento de novo.
+      // buildReport() usa um perfil de fallback apenas para exibir o relatório de teste liberado.
+    } else {
+      state.winner=winnerKey();
+    }
+    if(banner&&bText&&bTitle){
+      banner.classList.remove("hidden");
+      bTitle.textContent="✅ Mercado Pago: retorno aprovado — relatório liberado (teste)";
+      bText.innerHTML="Status: <b>approved</b> • payment_id: <b>"+paymentId+"</b> • external_reference: <b>"+extRef+"</b><br>Liberação automática por retorno do checkout para este link público do quiz, sem pagar de novo. <b>É uma ligação de teste, não uma confirmação segura no servidor.</b> 🧪 Protótipo/teste — nenhum valor é cobrado de verdade nesta versão pela página.";
+    }
+    buildReport();
+    show("s-report");
+    return true;
+  }
+  if(status){
+    if(banner&&bText&&bTitle){
+      banner.classList.remove("hidden");
+      bTitle.textContent="Retorno do Mercado Pago — pagamento não aprovado nesta volta (teste)";
+      bText.innerHTML="Status recebido: <b>"+status+"</b>"+(paymentId?" • payment_id: <b>"+paymentId+"</b>":"")+"<br>O relatório continua bloqueado. Você pode tentar o Pix de R$ 5,60 de novo no Mercado Pago ou usar a simulação de teste. 🧪 Protótipo/teste — liberação por retorno não é confirmação segura no servidor.";
+    }
+    loadQuizState();
+    var rt=document.getElementById("returnText");
+    var rTitle=document.getElementById("returnTitle");
+    if(rt) rt.innerHTML="O checkout retornou com status <b>"+status+"</b>"+(paymentId?" (payment_id "+paymentId+")":"")+". Como não é <b>approved</b>, o relatório não foi liberado automaticamente nesta ligação de teste.";
+    if(rTitle) rTitle.textContent="Pagamento ainda não liberado";
+    var vb=document.getElementById("returnViewBtn"); if(vb) vb.textContent="Voltar ao pagamento Pix →";
+    show("s-return");
+    return true;
+  }
+ }catch(e){}
+ return false;
+}
+document.getElementById("startBtn").addEventListener("click",function(){state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";SERVER_UNLOCK_INFO=null;stopPolling();renderQ();show("s-quiz");});
+document.getElementById("backBtn").addEventListener("click",function(){
+ if(state.idx===0){show("s-intro");return;}
+ var prev=state.answers.pop();if(prev)state.scores[prev]--;state.idx--;renderQ();
+});
+document.getElementById("emailForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=document.getElementById("nameInput").value.trim();
+ var email=document.getElementById("emailInput").value.trim();
+ var ok=name.length>=2 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+ document.getElementById("emailError").style.display=ok?"none":"block";
+ if(!ok)return;
+ state.name=name;state.email=email;buildLocked();startTimer();show("s-locked");
+});
+document.getElementById("unlockBtn").addEventListener("click",function(){ensureAttempt();saveQuizState();drawFakeQR();show("s-pix");});
+var mpBtn=document.getElementById("mpCheckoutBtn");
+if(mpBtn){mpBtn.addEventListener("click",function(){startServerCheckout();});}
+var waitCheckBtn=document.getElementById("waitCheckBtn");
+if(waitCheckBtn){waitCheckBtn.addEventListener("click",function(){
+ if(!pollTimer){showWaiting();}
+ checkStatus();
+});}
+var waitBackBtn=document.getElementById("waitBackBtn");
+if(waitBackBtn){waitBackBtn.addEventListener("click",function(){stopPolling();ensureAttempt();drawFakeQR();show("s-pix");});}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollTimer)checkStatus();});
+var returnViewBtn=document.getElementById("returnViewBtn");
+if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{drawFakeQR();show("s-pix");}});}
+var returnRestartBtn=document.getElementById("returnRestartBtn");
+if(returnRestartBtn){returnRestartBtn.addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});}
+document.getElementById("backToLocked").addEventListener("click",function(){show("s-locked");});
+document.getElementById("copyBtn").addEventListener("click",function(){
+ var input=document.getElementById("pixCode");input.select();input.setSelectionRange(0,99999);
+ var msg=document.getElementById("copyMsg");
+ function done(){msg.textContent="Código de teste copiado (fictício — não pague).";}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done).catch(function(){try{document.execCommand("copy");}catch(e){}done();});}
+ else{try{document.execCommand("copy");}catch(e){}done();}
+});
+document.getElementById("simulateBtn").addEventListener("click",function(){
+ var btn=this;btn.disabled=true;btn.textContent="Confirmando pagamento (simulação)…";
+ setTimeout(function(){btn.disabled=false;btn.textContent="Já paguei — simular aprovação (teste)";MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;buildReport();show("s-report");},1600);
+});
+document.getElementById("restartBtn").addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
+/* Retorno do Mercado Pago: se a URL trouxer approved + payment_id, libera na abertura */
+checkMpReturn();
+/* Toast rotativo — elemento ilustrativo do funil */
+var toastNames=["O Analista","O Estrategista","O Negociador"];
+var ti=0;setInterval(function(){ti=(ti+1)%toastNames.length;var el=document.getElementById("toastText");if(el)el.innerHTML="<b>Exemplo simulado:</b>&nbsp; uma pessoa acabou de descobrir: "+toastNames[ti]+"!";},5000);
+</script>
+</body>
+</html>
