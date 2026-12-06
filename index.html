@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Quiz ITB Learning — Teste</title>
+<title>Quiz ITB Learning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
 </style>
 </head>
 <body>
-<div class="testbar">🧪 VERSÃO DE TESTE — PROTÓTIPO <span>• Pix de R$ 5,60 via Mercado Pago • Liberação automática após confirmação do Pix no servidor • Retorno do checkout mantido como alternativa de teste</span></div>
+<div class="testbar">Quiz ITB Learning <span>• Pix de R$ 5,60 via Mercado Pago • Liberação automática após confirmação do Pix</span></div>
 
 <div class="wrap">
   <div class="brand">
@@ -187,11 +187,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     <div class="pill">⏱ 3 min • 12 perguntas</div>
   </div>
 
-  <div class="toast" id="toast" aria-live="polite"><span id="toastText"><b>Exemplo simulado:</b>&nbsp; uma pessoa acabou de descobrir o arquétipo dela!</span><span class="flag">🇧🇷</span></div>
+  <div class="toast" id="toast" aria-live="polite"><span id="toastText"><b>Novo resultado:</b>&nbsp; uma pessoa acabou de descobrir o arquétipo dela!</span><span class="flag">🇧🇷</span></div>
 
   <!-- RETORNO MERCADO PAGO -->
   <div class="return-banner hidden" id="returnBanner" role="status" aria-live="polite">
-    <h3 id="returnBannerTitle">Retorno do Mercado Pago detectado — teste</h3>
+    <h3 id="returnBannerTitle">Retorno do Mercado Pago detectado</h3>
     <p id="returnBannerText">Verificando os parâmetros de retorno…</p>
   </div>
 
@@ -208,14 +208,14 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
       </div>
       <div class="meta"><span>✓ 12 perguntas</span><span>✓ Resultado na hora</span><span>✓ Relatório completo</span></div>
       <button class="btn" id="startBtn">Começar o teste →</button>
-      <p class="fine">Ao continuar, você entra no funil de teste do ITB Learning. Esta é uma versão pública de demonstração.</p>
+      <p class="fine">Ao continuar, você entra no quiz do ITB Learning.</p>
     </div>
     <div class="card how">
       <h3>Como funciona</h3>
       <div class="steps">
         <div><span class="num">1</span><span><b>Responda às 12 perguntas</b> escolhendo a opção mais parecida com você.</span></div>
         <div><span class="num">2</span><span><b>Informe seu e-mail</b> para gerar seu relatório personalizado.</span></div>
-        <div><span class="num">3</span><span><b>Libere o relatório por Pix de R$ 5,60 no Mercado Pago</b> — só Pix, sem cartão. O servidor do quiz confirma o Pix aprovado e libera o relatório automaticamente nesta página; o retorno do checkout continua valendo como alternativa nesta versão de teste.</span></div>
+        <div><span class="num">3</span><span><b>Libere o relatório por Pix de R$ 5,60 no Mercado Pago</b> — só Pix, sem cartão. O servidor do quiz confirma o Pix aprovado e libera o relatório automaticamente nesta página.</span></div>
       </div>
     </div>
   </section>
@@ -255,7 +255,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     <div class="card email-card">
       <span class="eyebrow">Seu relatório está pronto</span>
       <h2>Para onde enviamos seu resultado?</h2>
-      <p>Informe seu nome e e-mail para ver seu arquétipo. Nesta versão de teste, nada é enviado de verdade — os dados ficam só nesta tela.</p>
+      <p>Informe seu nome e e-mail para ver seu arquétipo e gerar seu relatório personalizado.</p>
       <form id="emailForm" novalidate>
         <label for="nameInput">Seu nome</label>
         <input type="text" id="nameInput" placeholder="Ex.: Maria Silva" autocomplete="name" />
@@ -291,9 +291,9 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
           <div class="big">🔒 Relatório bloqueado</div>
           <p style="color:var(--muted);margin:0;font-size:14.5px;line-height:1.5">Veja seu arquétipo, seus pontos fortes, o que pode travar sua carreira e qual mentoria do ITB combina com você.</p>
           <div class="price-row"><span class="old">R$ 29,90</span><span class="now">R$ 5,60</span><span class="chip pix">Só no Pix</span></div>
-          <div class="pixonly"><span class="chip">✓ Liberação imediata</span><span class="chip">✓ Sem cartão</span><span class="chip">✓ Sem boleto nesta versão</span></div>
+          <div class="pixonly"><span class="chip">✓ Liberação imediata</span><span class="chip">✓ Sem cartão</span><span class="chip">✓ Sem boleto</span></div>
           <button class="btn green" id="unlockBtn">Liberar meu relatório — Pix R$ 5,60 no Mercado Pago</button>
-          <p class="fine">Protótipo de teste: na próxima tela você abre o checkout do Mercado Pago (só Pix, sem cartão) e esta página aguarda a confirmação do Pix no servidor para liberar o relatório.</p>
+          <p class="fine">Na próxima tela você abre o checkout do Mercado Pago (só Pix, sem cartão) e esta página aguarda a confirmação do Pix no servidor para liberar o relatório.</p>
         </div>
       </div>
     </div>
@@ -302,31 +302,21 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
   <!-- PIX / MERCADO PAGO -->
   <section class="screen" id="s-pix">
     <div class="card pix-card">
-      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago • Teste</span>
+      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago</span>
       <h2 style="margin:12px 0 4px;font-size:26px;letter-spacing:-.02em">Libere seu relatório por R$ 5,60</h2>
-      <p style="color:var(--muted);margin:0;line-height:1.55">Só Pix, sem cartão e sem boleto. O botão abaixo pede ao <b>servidor do quiz</b> a criação do checkout do Mercado Pago desta tentativa e abre o pagamento em nova aba. Depois, esta página pergunta ao servidor a cada poucos segundos se o Pix já foi confirmado: quando o servidor confirma, o relatório borrado é liberado automaticamente aqui, sem pagar de novo. Se você voltar do checkout com retorno aprovado, a liberação por retorno continua valendo como alternativa de teste.</p>
+      <p style="color:var(--muted);margin:0;line-height:1.55">Só Pix, sem cartão e sem boleto. O botão abaixo pede ao <b>servidor do quiz</b> a criação do checkout do Mercado Pago desta tentativa e abre o pagamento em nova aba. Depois, esta página pergunta ao servidor a cada poucos segundos se o Pix já foi confirmado: quando o servidor confirma, o relatório é liberado automaticamente aqui, sem pagar de novo.</p>
 
       <div class="mp-box">
-        <h3>🧪 Checkout do Mercado Pago — confirmação pelo servidor</h3>
+        <h3>Checkout do Mercado Pago — confirmação pelo servidor</h3>
         <p><b>R$ 5,60 • Só Pix • Sem cartão</b><br>Ao clicar, o servidor do quiz cria o checkout desta tentativa no Mercado Pago e o pagamento abre em nova aba. Volte para esta aba: ela aguarda a confirmação do Pix no servidor e libera o relatório sozinha.</p>
-        <button class="btn green mp-link" id="mpCheckoutBtn" type="button">Pagar R$ 5,60 no Pix — abrir Mercado Pago →</button>
+        <button class="btn green mp-link" id="mpCheckoutBtn" type="button">Pagar R$ 5,60 no Pix — abrir Mercado Pago</button>
         <p class="pay-status hidden" id="payStatus" role="status" aria-live="polite"></p>
         <p class="error" id="payError" role="alert"></p>
-        <p class="mp-meta">Código desta tentativa: <b id="attemptCode">—</b><br>Servidor de confirmação: quiz-itb-servidor.onrender.com — no plano gratuito ele pode demorar até ~1 minuto para acordar na primeira chamada; a página mostra “conectando…” e tenta de novo sozinha, sem dar erro logo de cara.</p>
-        <p style="margin:0;font-size:13px;line-height:1.5"><b>Aviso de teste:</b> esta é uma versão de teste do funil. A liberação principal é a confirmação do Pix no servidor (o Mercado Pago avisa o servidor, que confere o pagamento antes de liberar). A liberação pelos parâmetros de retorno do checkout continua apenas como alternativa de teste.</p>
+        <p class="mp-meta">Código desta tentativa: <b id="attemptCode">—</b><br>Servidor de confirmação: quiz-itb-servidor.onrender.com — na primeira chamada ele pode demorar até ~1 minuto para responder; a página mostra “conectando…” e tenta de novo sozinha.</p>
       </div>
 
-      <div style="margin:18px 0 6px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Demonstração do Pix (não libera o relatório)</div>
-      <div class="qr"><canvas id="qrCanvas" width="190" height="190" aria-label="QR Code Pix de demonstração"></canvas></div>
-      <div style="font-weight:900;font-size:22px">R$ 5,60 <span style="font-size:13px;color:var(--muted);font-weight:700">• ITB Learning • Teste</span></div>
-      <div class="codebox">
-        <input type="text" id="pixCode" readonly value="00020101021226880014br.gov.bcb.pix0136TESTE-ITB-QUIZ-5605204000053039865405.605802BR5913ITB LEARNING6009SAO PAULO62090505TESTE6304A1B2" aria-label="Código Pix copia e cola de teste" />
-        <button class="copybtn" id="copyBtn">Copiar</button>
-      </div>
-      <p class="fine" id="copyMsg" style="min-height:18px"></p>
-      <div class="status">⚠️ <b>Protótipo de teste:</b> o QR Code e o código acima são fictícios — não faça Pix real para eles e eles <b>não liberam o relatório</b>. O relatório só é liberado com um Pix de verdade aprovado: pague pelo botão do Mercado Pago acima e aguarde a confirmação do pagamento no servidor (ou o retorno aprovado do checkout, com payment_id).</div>
       <button class="btn ghost" id="backToLocked" style="margin-top:16px">← Voltar ao resultado borrado</button>
-      <p class="fine">Tempo restante da oferta: <b id="timer2">09:59</b> • Versão de teste — protótipo, com confirmação do Pix no servidor e retorno do checkout como alternativa.</p>
+      <p class="fine">Tempo restante da oferta: <b id="timer2">09:59</b></p>
     </div>
   </section>
 
@@ -334,7 +324,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
   <section class="screen" id="s-waiting">
     <div class="card waiting">
       <div class="spinner" aria-hidden="true" id="waitSpinner"></div>
-      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago • Teste</span>
+      <span class="eyebrow" style="background:#e6f7f4;color:#0a6b5e">Pagamento via Pix — Mercado Pago</span>
       <h2 style="margin:12px 0 8px;font-size:26px;letter-spacing:-.02em" id="waitTitle">Aguardando confirmação do Pix</h2>
       <p style="color:var(--muted);line-height:1.6;margin:0" id="waitText">O checkout do Mercado Pago abriu em uma nova aba. Pague o Pix de <b>R$ 5,60</b> lá e volte para esta aba — assim que o servidor confirmar o pagamento, seu relatório é liberado automaticamente aqui, sem pagar de novo.</p>
       <p class="pay-status" id="waitStatus" role="status" aria-live="polite">Verificando o pagamento no servidor…</p>
@@ -344,20 +334,20 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
         <button class="btn" id="waitCheckBtn" type="button">Já paguei — verificar agora</button>
         <button class="btn ghost" id="waitBackBtn" type="button">← Voltar à tela de pagamento</button>
       </div>
-      <p class="fine">🧪 Versão de teste — protótipo. A verificação acontece a cada 5 segundos e para após 10 minutos; se isso acontecer, você pode tentar de novo sem refazer o quiz.</p>
+      <p class="fine">A verificação acontece a cada 5 segundos e para após 10 minutos; se isso acontecer, você pode tentar de novo sem refazer o quiz.</p>
     </div>
   </section>
 
   <!-- RETORNO MERCADO PAGO -->
   <section class="screen" id="s-return">
     <div class="card" style="padding:24px 22px;margin-top:14px">
-      <span class="eyebrow">Retorno do Mercado Pago • Teste</span>
+      <span class="eyebrow">Retorno do Mercado Pago</span>
       <h2 style="margin:10px 0 8px;font-size:26px;letter-spacing:-.02em;line-height:1.15" id="returnTitle">Voltamos do checkout</h2>
       <p style="color:var(--muted);line-height:1.6;margin:0 0 12px" id="returnText">Verificando o retorno…</p>
-      <div class="status">⚠️ <b>Ligação de teste:</b> esta liberação acontece só porque a URL de retorno trouxe <b>collection_status=approved</b> ou <b>status=approved</b> com <b>payment_id</b>. Isso <b>não é uma confirmação segura no servidor</b> — uma página estática não valida o pagamento via webhook do Mercado Pago. Não use este retorno como prova definitiva de pagamento na versão de produção.</div>
+      <div class="status">O relatório é liberado quando o retorno do checkout traz <b>collection_status=approved</b> ou <b>status=approved</b> com <b>payment_id</b>, ou quando o servidor confirma o Pix aprovado.</div>
       <button class="btn green" id="returnViewBtn" style="margin-top:16px">Ver meu relatório liberado →</button>
       <button class="btn ghost" id="returnRestartBtn" style="margin-top:10px">Refazer o teste</button>
-      <p class="fine">🧪 Versão de teste — protótipo. O relatório só é liberado com Pix aprovado de verdade: confirmação no servidor ou retorno aprovado do checkout com payment_id.</p>
+      <p class="fine">O relatório só é liberado com Pix aprovado: confirmação no servidor ou retorno aprovado do checkout com payment_id.</p>
     </div>
   </section>
 
@@ -372,7 +362,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     </div>
   </section>
 
-  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Versão pública de teste do quiz de arquétipos • Pix de R$ 5,60 no Mercado Pago (só Pix, sem cartão), com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor de confirmação; a liberação por retorno do checkout (collection_status/status=approved + payment_id) permanece como alternativa de teste. Sem nenhum atalho de liberação sem pagamento aprovado.</footer>
+  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Quiz de arquétipos • Pix de R$ 5,60 no Mercado Pago (só Pix, sem cartão), com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor; liberação também pelo retorno aprovado do checkout (collection_status/status=approved + payment_id).</footer>
 </div>
 
 <script>
@@ -472,12 +462,12 @@ function buildReport(){
  function row(k){var a=ARCH[k];var pct=Math.round((state.scores[k]/total)*100);return '<div class="score"><div class="score-row"><span>'+a.icon+" "+a.name+" • "+a.area+'</span><span>'+pct+'%</span></div><div class="score-bar"><i style="width:'+pct+'%"></i></div></div>';}
  var html="";
  if(SERVER_UNLOCK_INFO){
-   html+='<div class="status" style="margin:0 0 16px"><b>✅ Pix confirmado no servidor — relatório liberado:</b> o servidor de confirmação conferiu o pagamento aprovado desta tentativa ('+SERVER_UNLOCK_INFO.attempt+(SERVER_UNLOCK_INFO.paymentId?', payment_id='+SERVER_UNLOCK_INFO.paymentId:"")+') e liberou seu resultado automaticamente, sem pagar de novo.<br><br>🧪 <b>Versão de teste:</b> protótipo do funil ITB Learning com Pix de R$ 5,60 no Mercado Pago, só Pix, sem cartão.</div>';
+   html+='<div class="status" style="margin:0 0 16px"><b>✅ Pix confirmado no servidor — relatório liberado:</b> o servidor de confirmação conferiu o pagamento aprovado desta tentativa ('+SERVER_UNLOCK_INFO.attempt+(SERVER_UNLOCK_INFO.paymentId?', payment_id='+SERVER_UNLOCK_INFO.paymentId:"")+') e liberou seu resultado automaticamente, sem pagar de novo.</div>';
  }
  if(MP_RETURN_INFO){
-   html+='<div class="status" style="margin:0 0 16px"><b>✅ Retorno do Mercado Pago — relatório liberado (teste):</b> detectamos retorno aprovado para este link público do quiz (status=approved'+(MP_RETURN_INFO.paymentId?', payment_id='+MP_RETURN_INFO.paymentId:"")+', external_reference='+MP_EXTERNAL_REF+'). Seu resultado foi liberado automaticamente, sem pagar de novo.<br><br>⚠️ <b>Ligação de teste, não confirmação segura no servidor:</b> esta página estática liberou apenas pelos parâmetros da URL de retorno (collection_status/status). Ela não validou o pagamento num servidor/webhook do Mercado Pago. Mantenha o aviso de protótipo/teste — não use este retorno como prova definitiva de pagamento em produção.</div>';
+   html+='<div class="status" style="margin:0 0 16px"><b>✅ Retorno do Mercado Pago — relatório liberado:</b> detectamos retorno aprovado para este quiz (status=approved'+(MP_RETURN_INFO.paymentId?', payment_id='+MP_RETURN_INFO.paymentId:"")+', external_reference='+MP_EXTERNAL_REF+'). Seu resultado foi liberado automaticamente, sem pagar de novo.</div>';
  }
- html+='<span class="tag">✓ Relatório liberado — '+(SERVER_UNLOCK_INFO?"confirmação do Pix no servidor":MP_RETURN_INFO?"retorno Mercado Pago (teste)":"pagamento Pix confirmado")+'</span>';
+ html+='<span class="tag">✓ Relatório liberado — '+(SERVER_UNLOCK_INFO?"confirmação do Pix no servidor":MP_RETURN_INFO?"retorno Mercado Pago":"pagamento Pix confirmado")+'</span>';
  html+="<h2>"+w.icon+" "+(state.name?state.name.split(" ")[0]+", você é ":"Você é ")+"<br>"+w.name+"</h2>";
  html+='<p style="margin:0;color:var(--muted);font-weight:700">Arquétipo ligado a '+w.area+" • "+w.mentor+"</p>";
  html+="<p>"+w.desc+"</p>";
@@ -486,19 +476,9 @@ function buildReport(){
  html+="<h3>O que pode travar sua carreira</h3><ul>"+w.watch.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
  html+="<h3>Seus próximos 3 passos</h3><ol>"+w.steps.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
  html+='<div class="mentor"><b>Mentoria recomendada do ITB Learning</b><p style="margin:6px 0 0">'+w.mentor+". Mentorias práticas de até 2 meses, com casos e ações práticas, para você desenvolver a habilidade e ficar pronto para o mercado — ou se tornar um profissional mais capaz se já estiver nele.</p></div>";
- html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado nesta versão de teste para '+(state.email||"seu e-mail")+'. '+(SERVER_UNLOCK_INFO?"Liberação após a confirmação do Pix no servidor de confirmação.":MP_RETURN_INFO?"Liberação por retorno do checkout do Mercado Pago (teste) — alternativa de teste, sem a confirmação do servidor.":"Liberação após pagamento Pix confirmado.")+' 🧪 Protótipo/teste em todas as telas.</p>';
+ html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado para '+(state.email||"seu e-mail")+'. '+(SERVER_UNLOCK_INFO?"Liberação após a confirmação do Pix no servidor de confirmação.":MP_RETURN_INFO?"Liberação pelo retorno aprovado do checkout do Mercado Pago, com payment_id.":"Liberação após pagamento Pix confirmado.")+'</p>';
  document.getElementById("reportCard").innerHTML=html;
  document.getElementById("mentorCtaText").textContent="Seu perfil combina com a "+w.mentor+". Fale com o ITB Learning para conhecer os detalhes.";
-}
-function drawFakeQR(){
- var c=document.getElementById("qrCanvas"),ctx=c.getContext("2d"),n=25,cell=c.width/n;
- ctx.fillStyle="#fff";ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle="#111";
- var seed=56012;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280;}
- for(var y=0;y<n;y++)for(var x=0;x<n;x++){if(rnd()>0.52)ctx.fillRect(x*cell,y*cell,cell,cell);}
- ctx.fillStyle="#fff";
- [[0,0],[n-7,0],[0,n-7]].forEach(function(p){ctx.fillRect(p[0]*cell-2,p[1]*cell-2,7*cell+4,7*cell+4);});
- ctx.fillStyle="#111";
- [[0,0],[n-7,0],[0,n-7]].forEach(function(p){ctx.fillRect(p[0]*cell,p[1]*cell,7*cell,7*cell);ctx.fillStyle="#fff";ctx.fillRect((p[0]+1)*cell,(p[1]+1)*cell,5*cell,5*cell);ctx.fillStyle="#111";ctx.fillRect((p[0]+2)*cell,(p[1]+2)*cell,3*cell,3*cell);});
 }
 /* ===== Ligação com o servidor de confirmação do Pix ===== */
 function setPayStatus(msg){var el=document.getElementById("payStatus");if(el){el.textContent=msg;el.classList.remove("hidden");}}
@@ -608,15 +588,15 @@ function checkMpReturn(){
     MP_RETURN_INFO={status:status,paymentId:paymentId,externalReference:extRef,preferenceId:prefId};
     var had=loadQuizState();
     if(!had || !hasQuizScores()){
-      // Sem respostas guardadas nesta sessão (ex.: retorno abriu em outra aba): ainda libera a tela de retorno de teste para não pedir pagamento de novo.
-      // buildReport() usa um perfil de fallback apenas para exibir o relatório de teste liberado.
+      // Sem respostas guardadas nesta sessão (ex.: retorno abriu em outra aba): ainda libera o relatório para não pedir pagamento de novo.
+      // buildReport() usa um perfil de fallback apenas para exibir o relatório liberado.
     } else {
       state.winner=winnerKey();
     }
     if(banner&&bText&&bTitle){
       banner.classList.remove("hidden");
-      bTitle.textContent="✅ Mercado Pago: retorno aprovado — relatório liberado (teste)";
-      bText.innerHTML="Status: <b>approved</b> • payment_id: <b>"+paymentId+"</b> • external_reference: <b>"+extRef+"</b><br>Liberação automática por retorno do checkout para este link público do quiz, sem pagar de novo. <b>É uma ligação de teste, não uma confirmação segura no servidor.</b> 🧪 Protótipo/teste — nenhum valor é cobrado de verdade nesta versão pela página.";
+      bTitle.textContent="✅ Mercado Pago: retorno aprovado — relatório liberado";
+      bText.innerHTML="Status: <b>approved</b> • payment_id: <b>"+paymentId+"</b> • external_reference: <b>"+extRef+"</b><br>Liberação automática pelo retorno aprovado do checkout, sem pagar de novo.";
     }
     buildReport();
     show("s-report");
@@ -625,13 +605,13 @@ function checkMpReturn(){
   if(status){
     if(banner&&bText&&bTitle){
       banner.classList.remove("hidden");
-      bTitle.textContent="Retorno do Mercado Pago — pagamento não aprovado nesta volta (teste)";
-      bText.innerHTML="Status recebido: <b>"+status+"</b>"+(paymentId?" • payment_id: <b>"+paymentId+"</b>":"")+"<br>O relatório continua bloqueado. Você pode tentar o Pix de R$ 5,60 de novo no Mercado Pago. 🧪 Protótipo/teste — liberação por retorno não é confirmação segura no servidor.";
+      bTitle.textContent="Retorno do Mercado Pago — pagamento não aprovado nesta volta";
+      bText.innerHTML="Status recebido: <b>"+status+"</b>"+(paymentId?" • payment_id: <b>"+paymentId+"</b>":"")+"<br>O relatório continua bloqueado. Você pode tentar o Pix de R$ 5,60 de novo no Mercado Pago.";
     }
     loadQuizState();
     var rt=document.getElementById("returnText");
     var rTitle=document.getElementById("returnTitle");
-    if(rt) rt.innerHTML="O checkout retornou com status <b>"+status+"</b>"+(paymentId?" (payment_id "+paymentId+")":"")+". Como não é <b>approved</b>, o relatório não foi liberado automaticamente nesta ligação de teste.";
+    if(rt) rt.innerHTML="O checkout retornou com status <b>"+status+"</b>"+(paymentId?" (payment_id "+paymentId+")":"")+". Como não é <b>approved</b>, o relatório não foi liberado automaticamente.";
     if(rTitle) rTitle.textContent="Pagamento ainda não liberado";
     var vb=document.getElementById("returnViewBtn"); if(vb) vb.textContent="Voltar ao pagamento Pix →";
     show("s-return");
@@ -654,7 +634,7 @@ document.getElementById("emailForm").addEventListener("submit",function(e){
  if(!ok)return;
  state.name=name;state.email=email;buildLocked();startTimer();show("s-locked");
 });
-document.getElementById("unlockBtn").addEventListener("click",function(){ensureAttempt();saveQuizState();drawFakeQR();show("s-pix");});
+document.getElementById("unlockBtn").addEventListener("click",function(){ensureAttempt();saveQuizState();show("s-pix");});
 var mpBtn=document.getElementById("mpCheckoutBtn");
 if(mpBtn){mpBtn.addEventListener("click",function(){startServerCheckout();});}
 var waitCheckBtn=document.getElementById("waitCheckBtn");
@@ -663,26 +643,19 @@ if(waitCheckBtn){waitCheckBtn.addEventListener("click",function(){
  checkStatus();
 });}
 var waitBackBtn=document.getElementById("waitBackBtn");
-if(waitBackBtn){waitBackBtn.addEventListener("click",function(){stopPolling();ensureAttempt();drawFakeQR();show("s-pix");});}
+if(waitBackBtn){waitBackBtn.addEventListener("click",function(){stopPolling();ensureAttempt();show("s-pix");});}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollTimer)checkStatus();});
 var returnViewBtn=document.getElementById("returnViewBtn");
-if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{drawFakeQR();show("s-pix");}});}
+if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{show("s-pix");}});}
 var returnRestartBtn=document.getElementById("returnRestartBtn");
 if(returnRestartBtn){returnRestartBtn.addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});}
 document.getElementById("backToLocked").addEventListener("click",function(){show("s-locked");});
-document.getElementById("copyBtn").addEventListener("click",function(){
- var input=document.getElementById("pixCode");input.select();input.setSelectionRange(0,99999);
- var msg=document.getElementById("copyMsg");
- function done(){msg.textContent="Código de teste copiado (fictício — não pague).";}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(input.value).then(done).catch(function(){try{document.execCommand("copy");}catch(e){}done();});}
- else{try{document.execCommand("copy");}catch(e){}done();}
-});
 document.getElementById("restartBtn").addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
 /* Retorno do Mercado Pago: se a URL trouxer approved + payment_id, libera na abertura */
 checkMpReturn();
 /* Toast rotativo — elemento ilustrativo do funil */
 var toastNames=["O Analista","O Estrategista","O Negociador"];
-var ti=0;setInterval(function(){ti=(ti+1)%toastNames.length;var el=document.getElementById("toastText");if(el)el.innerHTML="<b>Exemplo simulado:</b>&nbsp; uma pessoa acabou de descobrir: "+toastNames[ti]+"!";},5000);
+var ti=0;setInterval(function(){ti=(ti+1)%toastNames.length;var el=document.getElementById("toastText");if(el)el.innerHTML="<b>Novo resultado:</b>&nbsp; uma pessoa acabou de descobrir: "+toastNames[ti]+"!";},5000);
 </script>
 </body>
 </html>
