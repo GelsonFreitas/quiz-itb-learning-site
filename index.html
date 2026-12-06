@@ -323,7 +323,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
             <button class="copybtn" id="pixCopyBtn" type="button">Copiar código Pix</button>
           </div>
           <p class="pay-status" id="pixPollStatus" role="status" aria-live="polite">Aguardando o pagamento… verificamos a cada 5 segundos e o relatório libera sozinho quando o Pix for confirmado.</p>
-          <button class="btn" id="pixCheckBtn" type="button" style="margin-top:12px">Já paguei — verificar agora</button>
           <button class="btn ghost hidden" id="pixNewBtn" type="button" style="margin-top:10px">Gerar um novo Pix</button>
         </div>
 
@@ -599,7 +598,6 @@ function showPix(data){
  var exp=document.getElementById("pixExpires");
  if(exp)exp.textContent=fmtExpiry(data.expires_at);
  var nb=document.getElementById("pixNewBtn");if(nb)nb.classList.add("hidden");
- var cb=document.getElementById("pixCheckBtn");if(cb){cb.disabled=false;cb.textContent="J\u00e1 paguei \u2014 verificar agora";}
  var area=document.getElementById("pixArea");if(area)area.classList.remove("hidden");
  setPixStatus("Pix gerado. Pague no app do seu banco \u2014 verificamos a cada 5 segundos e o relat\u00f3rio libera sozinho quando o Pix for confirmado.");
  startPolling();
@@ -634,8 +632,7 @@ function onServerUnlock(data){
 }
 function pollTimeout(){
  stopPolling();
- setPixStatus("Passaram 10 minutos e o servidor ainda n\u00e3o confirmou este Pix. Se voc\u00ea j\u00e1 pagou, toque em verificar de novo. Se ainda n\u00e3o pagou ou o Pix expirou, gere um novo Pix abaixo \u2014 sem refazer o quiz e sem pagar de novo pelo mesmo relat\u00f3rio.");
- var cb=document.getElementById("pixCheckBtn");if(cb){cb.disabled=false;cb.textContent="Verificar de novo";}
+ setPixStatus("Passaram 10 minutos e o servidor ainda n\u00e3o confirmou este Pix. Se ainda n\u00e3o pagou ou o Pix expirou, gere um novo Pix abaixo \u2014 sem refazer o quiz e sem pagar de novo pelo mesmo relat\u00f3rio.");
  var nb=document.getElementById("pixNewBtn");if(nb)nb.classList.remove("hidden");
 }
 function checkMpReturn(){
@@ -703,11 +700,6 @@ document.getElementById("emailForm").addEventListener("submit",function(e){
 document.getElementById("unlockBtn").addEventListener("click",function(){ensureAttempt();saveQuizState();show("s-pix");});
 var pixBtn=document.getElementById("pixCreateBtn");
 if(pixBtn){pixBtn.addEventListener("click",function(){createPix();});}
-var pixCheckBtn=document.getElementById("pixCheckBtn");
-if(pixCheckBtn){pixCheckBtn.addEventListener("click",function(){
- if(!pollTimer){startPolling();}
- checkStatus();
-});}
 var pixNewBtn=document.getElementById("pixNewBtn");
 if(pixNewBtn){pixNewBtn.addEventListener("click",function(){stopPolling();createPix();});}
 var pixCopyBtn=document.getElementById("pixCopyBtn");
