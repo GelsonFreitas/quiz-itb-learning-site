@@ -205,6 +205,11 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
         <div class="arch-mini"><div class="icon">🤝</div><strong>O Negociador</strong><span>Vendas</span></div>
       </div>
       <div class="meta"><span>✓ 12 perguntas</span><span>✓ Resultado na hora</span><span>✓ Relatório completo</span></div>
+      <div id="browserNote" class="hidden" style="margin:14px 0;padding:14px 16px;border-radius:12px;background:#fef3c7;color:#92400e;text-align:left;line-height:1.5">
+        <b>💡 Para a melhor experiência, abre este teste no Chrome ou noutro navegador:</b> aqui dentro do Instagram algumas funções, como o PDF e o pagamento, podem não funcionar bem.
+        <a href="intent://quiz-itb-learning.onrender.com/#Intent;scheme=https;package=com.android.chrome;end" style="display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700">Abrir no Chrome</a>
+        <button type="button" id="browserNoteDismiss" style="display:inline-block;margin:10px 0 0 8px;padding:10px 14px;border-radius:999px;border:1px solid #92400e;background:transparent;color:#92400e;font-weight:700;cursor:pointer">Continuar aqui mesmo</button>
+      </div>
       <button class="btn" id="startBtn">Começar o teste →</button>
       <p class="fine">Ao continuar, você entra no quiz do ITB Learning.</p>
     </div>
@@ -463,6 +468,14 @@ function buildReport(){
 }
 /* ===== Geração do relatório em PDF (100% no navegador, via jsPDF) ===== */
 function isInAppBrowser(){return /Instagram|FBAN|FBAV/i.test(navigator.userAgent||"");}
+(function showBrowserNote(){
+ var note=document.getElementById("browserNote");
+ if(note&&isInAppBrowser()){
+  note.classList.remove("hidden");
+  var d=document.getElementById("browserNoteDismiss");
+  if(d){d.addEventListener("click",function(){note.classList.add("hidden");});}
+ }
+})();
 function showPdfHint(){
  var hint=document.getElementById("pdfHint");
  if(hint&&isInAppBrowser()){hint.classList.remove("hidden");}
