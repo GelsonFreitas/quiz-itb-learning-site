@@ -193,12 +193,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
 
   <div class="toast" id="toast" aria-live="polite"><span id="toastText"><b>Novo resultado:</b>&nbsp; uma pessoa acabou de descobrir o arquétipo dela!</span><span class="flag">🇧🇷</span></div>
 
-  <!-- RETORNO MERCADO PAGO -->
-  <div class="return-banner hidden" id="returnBanner" role="status" aria-live="polite">
-    <h3 id="returnBannerTitle">Retorno do Mercado Pago detectado</h3>
-    <p id="returnBannerText">Verificando os parâmetros de retorno…</p>
-  </div>
-
   <!-- INTRO -->
   <section class="screen active" id="s-intro">
     <div class="card hero">
@@ -338,19 +332,6 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     </div>
   </section>
 
-  <!-- RETORNO MERCADO PAGO -->
-  <section class="screen" id="s-return">
-    <div class="card" style="padding:24px 22px;margin-top:14px">
-      <span class="eyebrow">Retorno do Mercado Pago</span>
-      <h2 style="margin:10px 0 8px;font-size:26px;letter-spacing:-.02em;line-height:1.15" id="returnTitle">Voltamos do checkout</h2>
-      <p style="color:var(--muted);line-height:1.6;margin:0 0 12px" id="returnText">Verificando o retorno…</p>
-      <div class="status">O relatório é liberado quando o retorno do checkout traz <b>collection_status=approved</b> ou <b>status=approved</b> com <b>payment_id</b>, ou quando o servidor confirma o Pix aprovado.</div>
-      <button class="btn green" id="returnViewBtn" style="margin-top:16px">Ver meu relatório liberado →</button>
-      <button class="btn ghost" id="returnRestartBtn" style="margin-top:10px">Refazer o teste</button>
-      <p class="fine">O relatório só é liberado com Pix aprovado: confirmação no servidor ou retorno aprovado do checkout com payment_id.</p>
-    </div>
-  </section>
-
   <!-- REPORT -->
   <section class="screen" id="s-report">
     <div class="card report" id="reportCard"></div>
@@ -366,7 +347,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     </div>
   </section>
 
-  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Quiz de arquétipos • Pix direto de R$ 5,60 (só Pix, sem cartão), gerado nesta página com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor; liberação também pelo retorno aprovado do checkout (collection_status/status=approved + payment_id).</footer>
+  <footer>ITB Learning — Transformamos potencial em oportunidade.<br>Quiz de arquétipos • Pix direto de R$ 5,60 (só Pix, sem cartão), gerado nesta página com código único por tentativa (quiz-itb-learning-…).<br>Liberação automática após a confirmação do Pix no servidor.</footer>
 </div>
 
 <script>
@@ -389,13 +370,11 @@ var ARCH={
  E:{name:"O Estrategista",area:"Gestão",icon:"♟️",mentor:"Mentoria de Gestão Profissional e Organização",desc:"Você enxerga o todo. Gosta de planejar, priorizar e transformar bagunça em processo. É o perfil que faz o trabalho andar: define o próximo passo, organiza prazos e mantém a equipe no rumo.",strong:["Visão de conjunto e planejamento","Organização de tarefas, prazos e prioridades","Capacidade de transformar planos em rotina"],watch:["Pode travar tentando planejar tudo antes de começar","Precisa delegar sem querer controlar cada detalhe","Cuidado com excesso de reuniões e processos"],steps:["Adotar um método simples de prioridades para a semana","Organizar tarefas e prazos em uma ferramenta visual","Criar rituais curtos de acompanhamento com a equipe"]},
  N:{name:"O Negociador",area:"Vendas",icon:"🤝",mentor:"Mentoria de Vendas",desc:"Você move pessoas. Comunica bem, lê o ambiente e sabe apresentar uma ideia até ela virar acordo. É o perfil que abre portas, constrói relacionamento e transforma conversa em resultado.",strong:["Comunicação clara e persuasiva","Facilidade para criar relacionamento e confiança","Foco em resultado e em fechar acordos"],watch:["Pode prometer além do que a operação entrega","Precisa registrar e acompanhar cada negociação","Cuidado para não depender só do carisma"],steps:["Estruturar um pitch curto para qualquer ideia ou produto","Organizar contatos e follow-ups em uma planilha simples","Praticar escuta ativa: perguntar mais, falar na medida"]}
 };
-var MP_EXTERNAL_REF="quiz-itb-learning-e4377ddf";
-var MP_RETURN_INFO=null;
 var SERVER_BASE="https://quiz-itb-servidor.onrender.com";
 var SERVER_UNLOCK_INFO=null;
 var pollTimer=null,pollStartedAt=0,pollInFlight=false;
 var state={idx:0,answers:[],scores:{A:0,E:0,N:0},name:"",email:"",winner:"A",attempt:"",seconds:599,timerId:null};
-var screens=["s-intro","s-quiz","s-analyzing","s-email","s-locked","s-pix","s-report","s-return"];
+var screens=["s-intro","s-quiz","s-analyzing","s-email","s-locked","s-pix","s-report"];
 function saveQuizState(){try{sessionStorage.setItem("itb-quiz-mp-state",JSON.stringify({name:state.name,email:state.email,scores:state.scores,answers:state.answers,winner:state.winner,attempt:state.attempt}));}catch(e){}}
 function loadQuizState(){try{var raw=sessionStorage.getItem("itb-quiz-mp-state");if(!raw)return false;var s=JSON.parse(raw);if(s.name)state.name=s.name;if(s.email)state.email=s.email;if(s.scores)state.scores=s.scores;if(s.answers)state.answers=s.answers;if(s.winner)state.winner=s.winner;if(s.attempt)state.attempt=s.attempt;return true;}catch(e){return false;}}
 function generateAttempt(){var chars="abcdefghijklmnopqrstuvwxyz0123456789";var s="";for(var i=0;i<8;i++){s+=chars.charAt(Math.floor(Math.random()*chars.length));}return "quiz-itb-learning-"+s;}
@@ -468,10 +447,7 @@ function buildReport(){
  if(SERVER_UNLOCK_INFO){
    html+='<div class="status" style="margin:0 0 16px"><b>✅ Pix confirmado no servidor — relatório liberado:</b> o servidor de confirmação conferiu o pagamento aprovado desta tentativa ('+SERVER_UNLOCK_INFO.attempt+(SERVER_UNLOCK_INFO.paymentId?', payment_id='+SERVER_UNLOCK_INFO.paymentId:"")+') e liberou seu resultado automaticamente, sem pagar de novo.</div>';
  }
- if(MP_RETURN_INFO){
-   html+='<div class="status" style="margin:0 0 16px"><b>✅ Retorno do Mercado Pago — relatório liberado:</b> detectamos retorno aprovado para este quiz (status=approved'+(MP_RETURN_INFO.paymentId?', payment_id='+MP_RETURN_INFO.paymentId:"")+', external_reference='+MP_EXTERNAL_REF+'). Seu resultado foi liberado automaticamente, sem pagar de novo.</div>';
- }
- html+='<span class="tag">✓ Relatório liberado — '+(SERVER_UNLOCK_INFO?"confirmação do Pix no servidor":MP_RETURN_INFO?"retorno Mercado Pago":"pagamento Pix confirmado")+'</span>';
+ html+='<span class="tag">✓ Relatório liberado — confirmação do Pix no servidor</span>';
  html+="<h2>"+w.icon+" "+(state.name?state.name.split(" ")[0]+", você é ":"Você é ")+"<br>"+w.name+"</h2>";
  html+='<p style="margin:0;color:var(--muted);font-weight:700">Arquétipo ligado a '+w.area+" • "+w.mentor+"</p>";
  html+="<p>"+w.desc+"</p>";
@@ -480,7 +456,7 @@ function buildReport(){
  html+="<h3>O que pode travar sua carreira</h3><ul>"+w.watch.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>";
  html+="<h3>Seus próximos 3 passos</h3><ol>"+w.steps.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ol>";
  html+='<div class="mentor"><b>Mentoria recomendada do ITB Learning</b><p style="margin:6px 0 0">'+w.mentor+". Mentorias práticas de até 2 meses, com casos e ações práticas, para você desenvolver a habilidade e ficar pronto para o mercado — ou se tornar um profissional mais capaz se já estiver nele.</p></div>";
- html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado para '+(state.email||"seu e-mail")+'. '+(SERVER_UNLOCK_INFO?"Liberação após a confirmação do Pix no servidor de confirmação.":MP_RETURN_INFO?"Liberação pelo retorno aprovado do checkout do Mercado Pago, com payment_id.":"Liberação após pagamento Pix confirmado.")+'</p>';
+ html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado para '+(state.email||"seu e-mail")+'. Liberação após a confirmação do Pix no servidor de confirmação.</p>';
  document.getElementById("reportCard").innerHTML=html;
  document.getElementById("mentorCtaText").textContent="Seu perfil combina com a "+w.mentor+". Fale com o ITB Learning para conhecer os detalhes.";
 }
@@ -700,53 +676,10 @@ function pollTimeout(){
  setPixStatus("Passaram 10 minutos e o servidor ainda n\u00e3o confirmou este Pix. Se ainda n\u00e3o pagou ou o Pix expirou, gere um novo Pix abaixo \u2014 sem refazer o quiz e sem pagar de novo pelo mesmo relat\u00f3rio.");
  var nb=document.getElementById("pixNewBtn");if(nb)nb.classList.remove("hidden");
 }
-function checkMpReturn(){
- try{
-  var params=new URLSearchParams(window.location.search);
-  var status=(params.get("collection_status")||params.get("status")||"").toLowerCase().replace(/[^a-z_]/g,"");
-  var paymentId=(params.get("payment_id")||params.get("collection_id")||"").replace(/[^a-zA-Z0-9_-]/g,"");
-  var extRef=(params.get("external_reference")||MP_EXTERNAL_REF).replace(/[^a-zA-Z0-9_-]/g,"");
-  var prefId=(params.get("preference_id")||"").replace(/[^a-zA-Z0-9_-]/g,"");
-  if(!status && !paymentId) return false;
-  var banner=document.getElementById("returnBanner");
-  var bText=document.getElementById("returnBannerText");
-  var bTitle=document.getElementById("returnBannerTitle");
-  if(status==="approved" && paymentId){
-    MP_RETURN_INFO={status:status,paymentId:paymentId,externalReference:extRef,preferenceId:prefId};
-    var had=loadQuizState();
-    if(!had || !hasQuizScores()){
-      // Sem respostas guardadas nesta sessão (ex.: retorno abriu em outra aba): ainda libera o relatório para não pedir pagamento de novo.
-      // buildReport() usa um perfil de fallback apenas para exibir o relatório liberado.
-    } else {
-      state.winner=winnerKey();
-    }
-    if(banner&&bText&&bTitle){
-      banner.classList.remove("hidden");
-      bTitle.textContent="✅ Mercado Pago: retorno aprovado — relatório liberado";
-      bText.innerHTML="Status: <b>approved</b> • payment_id: <b>"+paymentId+"</b> • external_reference: <b>"+extRef+"</b><br>Liberação automática pelo retorno aprovado do checkout, sem pagar de novo.";
-    }
-    buildReport();
-    show("s-report");
-    return true;
-  }
-  if(status){
-    if(banner&&bText&&bTitle){
-      banner.classList.remove("hidden");
-      bTitle.textContent="Retorno do Mercado Pago — pagamento não aprovado nesta volta";
-      bText.innerHTML="Status recebido: <b>"+status+"</b>"+(paymentId?" • payment_id: <b>"+paymentId+"</b>":"")+"<br>O relatório continua bloqueado. Você pode tentar o Pix de R$ 5,60 de novo no Mercado Pago.";
-    }
-    loadQuizState();
-    var rt=document.getElementById("returnText");
-    var rTitle=document.getElementById("returnTitle");
-    if(rt) rt.innerHTML="O checkout retornou com status <b>"+status+"</b>"+(paymentId?" (payment_id "+paymentId+")":"")+". Como não é <b>approved</b>, o relatório não foi liberado automaticamente.";
-    if(rTitle) rTitle.textContent="Pagamento ainda não liberado";
-    var vb=document.getElementById("returnViewBtn"); if(vb) vb.textContent="Voltar ao pagamento Pix →";
-    show("s-return");
-    return true;
-  }
- }catch(e){}
- return false;
-}
+/* SEGURANCA (2026-12-07): removido o desbloqueio por retorno do checkout.
+   Antes, um link com parametro de retorno aprovado na URL liberava o relatorio
+   sem pagar e sem consultar o servidor. Agora a unica liberacao e a confirmacao do
+   Pix no servidor (/api/status), via onServerUnlock(). Parametros na URL nunca liberam nada. */
 document.getElementById("startBtn").addEventListener("click",function(){state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";SERVER_UNLOCK_INFO=null;stopPolling();renderQ();show("s-quiz");});
 document.getElementById("backBtn").addEventListener("click",function(){
  if(state.idx===0){show("s-intro");return;}
@@ -777,16 +710,10 @@ if(pixCopyBtn){pixCopyBtn.addEventListener("click",function(){
  }else{try{document.execCommand("copy");}catch(e){}done();}
 });}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollTimer)checkStatus();});
-var returnViewBtn=document.getElementById("returnViewBtn");
-if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{show("s-pix");}});}
-var returnRestartBtn=document.getElementById("returnRestartBtn");
-if(returnRestartBtn){returnRestartBtn.addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});}
 document.getElementById("backToLocked").addEventListener("click",function(){show("s-locked");});
-document.getElementById("restartBtn").addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
+document.getElementById("restartBtn").addEventListener("click",function(){SERVER_UNLOCK_INFO=null;stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
 var pdfBtnEl=document.getElementById("pdfBtn");
 if(pdfBtnEl){pdfBtnEl.addEventListener("click",function(){downloadReportPdf();});}
-/* Retorno do Mercado Pago: se a URL trouxer approved + payment_id, libera na abertura */
-checkMpReturn();
 /* Toast rotativo — elemento ilustrativo do funil */
 var toastNames=["O Analista","O Estrategista","O Negociador"];
 var ti=0;setInterval(function(){ti=(ti+1)%toastNames.length;var el=document.getElementById("toastText");if(el)el.innerHTML="<b>Novo resultado:</b>&nbsp; uma pessoa acabou de descobrir: "+toastNames[ti]+"!";},5000);
