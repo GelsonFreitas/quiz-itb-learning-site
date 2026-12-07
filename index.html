@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{
   --bg:#eaf1ff; --bg2:#f6f9ff; --card:#ffffff; --ink:#0d1b33; --muted:#5a6b8a; --line:#dbe6f8;
@@ -60,6 +61,9 @@ a{min-height:36px;display:inline-flex;align-items:center}
 .btn.green{background:var(--green)} .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
 @media(prefers-color-scheme:dark){.btn.ghost{color:#fff}}
 .btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-pdf{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);font-size:18px;padding:18px;box-shadow:0 12px 26px rgba(10,42,107,.32);letter-spacing:-.01em}
+.btn-pdf svg{flex:0 0 auto}
+.btn-pdf small{display:block;font-size:12px;font-weight:700;opacity:.85;letter-spacing:0}
 .fine{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin-top:12px}
 .how{margin-top:14px;padding:18px 20px}
 .how h3{margin:0 0 12px;font-size:15px}
@@ -254,8 +258,8 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     <div class="progress-wrap"><div class="progress-top"><span>Quase lá</span><span>100%</span></div><div class="bar"><i style="width:100%"></i></div></div>
     <div class="card email-card">
       <span class="eyebrow">Seu relatório está pronto</span>
-      <h2>Para onde enviamos seu resultado?</h2>
-      <p>Informe seu nome e e-mail para ver seu arquétipo e gerar seu relatório personalizado.</p>
+      <h2>Seus dados para o relatório</h2>
+      <p>Informe seu nome e e-mail para personalizar seu relatório. Ele fica disponível aqui na página, liberado após o Pix, e você pode baixar em PDF.</p>
       <form id="emailForm" novalidate>
         <label for="nameInput">Seu nome</label>
         <input type="text" id="nameInput" placeholder="Ex.: Maria Silva" autocomplete="name" />
@@ -264,7 +268,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
         <div class="error" id="emailError">Confira seu nome e um e-mail válido para continuar.</div>
         <button class="btn" type="submit" style="margin-top:18px">Ver meu arquétipo →</button>
       </form>
-      <p class="fine">Sem spam. Você recebe apenas o relatório e conteúdos do ITB Learning.</p>
+      <p class="fine">Sem spam. Seu relatório aparece nesta página e pode ser baixado em PDF.</p>
     </div>
   </section>
 
@@ -350,6 +354,10 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
   <!-- REPORT -->
   <section class="screen" id="s-report">
     <div class="card report" id="reportCard"></div>
+    <button class="btn btn-pdf" id="pdfBtn" type="button" style="margin-top:14px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span>Baixar meu relatório em PDF<small>Arquivo completo, gerado na hora — guarde e compartilhe</small></span>
+    </button>
     <div class="card" style="padding:18px 20px;margin-top:14px;text-align:center">
       <h3 style="margin:0 0 6px">Quer dar o próximo passo?</h3>
       <p style="color:var(--muted);line-height:1.55;margin:0 0 14px" id="mentorCtaText"></p>
@@ -463,7 +471,6 @@ function buildReport(){
  if(MP_RETURN_INFO){
    html+='<div class="status" style="margin:0 0 16px"><b>✅ Retorno do Mercado Pago — relatório liberado:</b> detectamos retorno aprovado para este quiz (status=approved'+(MP_RETURN_INFO.paymentId?', payment_id='+MP_RETURN_INFO.paymentId:"")+', external_reference='+MP_EXTERNAL_REF+'). Seu resultado foi liberado automaticamente, sem pagar de novo.</div>';
  }
- html+='<p class="pay-status hidden" id="reportEmailStatus" role="status" aria-live="polite" style="margin:0 0 16px"></p>';
  html+='<span class="tag">✓ Relatório liberado — '+(SERVER_UNLOCK_INFO?"confirmação do Pix no servidor":MP_RETURN_INFO?"retorno Mercado Pago":"pagamento Pix confirmado")+'</span>';
  html+="<h2>"+w.icon+" "+(state.name?state.name.split(" ")[0]+", você é ":"Você é ")+"<br>"+w.name+"</h2>";
  html+='<p style="margin:0;color:var(--muted);font-weight:700">Arquétipo ligado a '+w.area+" • "+w.mentor+"</p>";
@@ -476,70 +483,129 @@ function buildReport(){
  html+='<p class="fine" style="text-align:left;margin-top:16px">Relatório gerado para '+(state.email||"seu e-mail")+'. '+(SERVER_UNLOCK_INFO?"Liberação após a confirmação do Pix no servidor de confirmação.":MP_RETURN_INFO?"Liberação pelo retorno aprovado do checkout do Mercado Pago, com payment_id.":"Liberação após pagamento Pix confirmado.")+'</p>';
  document.getElementById("reportCard").innerHTML=html;
  document.getElementById("mentorCtaText").textContent="Seu perfil combina com a "+w.mentor+". Fale com o ITB Learning para conhecer os detalhes.";
- renderEmailStatus();
 }
-/* ===== Envio automático do relatório por e-mail ===== */
-var reportEmailState={status:"idle",msg:""};
-function renderEmailStatus(){
- var el=document.getElementById("reportEmailStatus");
- if(!el)return;
- if(reportEmailState.msg){el.textContent=reportEmailState.msg;el.classList.remove("hidden");}
- else{el.textContent="";el.classList.add("hidden");}
-}
-function buildReportText(){
- var w=ARCH[state.winner];
- var lines=[];
- lines.push("Relatório do Quiz ITB Learning — Seu Arquétipo Profissional");
- lines.push("");
- lines.push("Nome: "+(state.name||""));
- lines.push("E-mail: "+(state.email||""));
- lines.push("");
- lines.push("Seu arquétipo: "+w.name+" ("+w.area+")");
- lines.push("");
- lines.push(w.desc);
- lines.push("");
- lines.push("Seus pontos fortes:");
- w.strong.forEach(function(x){lines.push("- "+x);});
- lines.push("");
- lines.push("Pontos de atenção:");
- w.watch.forEach(function(x){lines.push("- "+x);});
- lines.push("");
- lines.push("Seus próximos passos:");
- w.steps.forEach(function(x,i){lines.push((i+1)+". "+x);});
- lines.push("");
- lines.push("Mentoria recomendada do ITB Learning: "+w.mentor);
- lines.push("");
- lines.push("ITB Learning — Transformamos potencial em oportunidade.");
- return lines.join("\n");
-}
-function sendReportEmail(){
- if(!state.email)return;
- ensureAttempt();
- var key="itb-quiz-report-email-"+state.attempt;
- var prev=null;
- try{prev=sessionStorage.getItem(key);}catch(e){}
- if(prev){
-   if(prev==="sent"){reportEmailState={status:"sent",msg:"Relatório enviado para "+state.email+" ✓"};}
-   else if(prev==="failed"){reportEmailState={status:"failed",msg:"Não conseguimos enviar o e-mail agora — seu relatório está liberado nesta página"};}
-   else{reportEmailState={status:"sending",msg:"Enviando seu relatório por e-mail…"};}
-   renderEmailStatus();
-   return;
+/* ===== Geração do relatório em PDF (100% no navegador, via jsPDF) ===== */
+function downloadReportPdf(){
+ var btn=document.getElementById("pdfBtn");
+ var label=btn?btn.querySelector("span"):null;
+ var originalHtml=label?label.innerHTML:"";
+ if(btn){btn.disabled=true;}
+ if(label){label.innerHTML="Gerando seu PDF…";}
+ function restore(){if(btn){btn.disabled=false;}if(label){label.innerHTML=originalHtml;}}
+ try{
+  if(!window.jspdf||!window.jspdf.jsPDF){restore();if(label){label.innerHTML="Não foi possível gerar o PDF agora — tente de novo";setTimeout(restore,2600);}return;}
+  if(!hasQuizScores()){state.scores={A:4,E:4,N:4};state.winner=winnerKey();}
+  var w=ARCH[state.winner];
+  var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
+  var pageW=210,pageH=297,M=18,CW=pageW-2*M,FOOT=pageH-14;
+  var NAVY=[10,42,107],BLUE=[22,79,214],INK=[13,27,51],MUTED=[90,107,138],SOFT=[227,236,255],LINE=[219,230,248];
+  var y=0;
+  function need(h){if(y+h>FOOT-6){doc.addPage();y=20;}}
+  function para(text,size,color,lh){
+   doc.setFont("helvetica","normal");doc.setFontSize(size);doc.setTextColor(color[0],color[1],color[2]);
+   var lines=doc.splitTextToSize(text,CW);
+   need(lines.length*lh+2);
+   doc.text(lines,M,y);y+=lines.length*lh+2;
+  }
+  function heading(text){
+   need(13);
+   doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.rect(M,y-4.4,3.2,5.6,"F");
+   doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);
+   doc.text(text,M+5.6,y);y+=4;
+   doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.3);doc.line(M,y,pageW-M,y);y+=5.5;
+  }
+  function bullets(items,numbered){
+   doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(INK[0],INK[1],INK[2]);
+   items.forEach(function(item,i){
+    var marker=numbered?((i+1)+"."):"•";
+    var lines=doc.splitTextToSize(item,CW-7);
+    need(lines.length*5.4+1.6);
+    doc.setFont("helvetica","bold");doc.setTextColor(BLUE[0],BLUE[1],BLUE[2]);
+    doc.text(marker,M,y);
+    doc.setFont("helvetica","normal");doc.setTextColor(INK[0],INK[1],INK[2]);
+    doc.text(lines,M+7,y);y+=lines.length*5.4+1.6;
+   });
+   y+=2;
+  }
+  /* Cabeçalho ITB Learning */
+  doc.setFillColor(NAVY[0],NAVY[1],NAVY[2]);doc.rect(0,0,pageW,36,"F");
+  doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.rect(0,36,pageW,2.6,"F");
+  doc.setFillColor(255,255,255);doc.roundedRect(M,9,18,18,2,2,"F");
+  doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);doc.setFont("helvetica","bold");doc.setFontSize(10);
+  doc.text("ITB",M+9,16.8,{align:"center"});
+  doc.setFontSize(4.8);doc.text("L E A R N I N G",M+9,21.4,{align:"center"});
+  doc.setTextColor(255,255,255);doc.setFontSize(19);
+  doc.text("ITB Learning",M+24,16.5);
+  doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(207,224,255);
+  doc.text("Relatório de Arquétipo Profissional",M+24,23.5);
+  doc.setFontSize(8.5);doc.setTextColor(157,185,255);
+  doc.text("Quiz de Arquétipos  •  ITB Learning",M+24,29.5);
+  /* Nome e arquétipo em destaque */
+  y=50;
+  doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+  doc.text("R E L A T Ó R I O   D E",M,y);y+=8;
+  doc.setFontSize(21);doc.setTextColor(INK[0],INK[1],INK[2]);
+  doc.text(state.name||"Você",M,y);y+=7;
+  doc.setFillColor(SOFT[0],SOFT[1],SOFT[2]);doc.roundedRect(M,y, CW,30,3,3,"F");
+  doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.rect(M,y,2.6,30,"F");
+  doc.setFontSize(10);doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+  doc.text("SEU ARQUÉTIPO PROFISSIONAL",M+7,y+8);
+  doc.setFont("helvetica","bold");doc.setFontSize(20);doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);
+  doc.text(w.name+"  —  "+w.area,M+7,y+17.5);
+  doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(INK[0],INK[1],INK[2]);
+  doc.text("Mentoria recomendada: "+w.mentor,M+7,y+25);
+  y+=38;
+  /* Perfil em números */
+  heading("Seu perfil em números");
+  var total=QUESTIONS.length;
+  ["A","E","N"].forEach(function(k){
+   var a=ARCH[k];var pct=Math.round((state.scores[k]/total)*100);
+   need(11);
+   doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(INK[0],INK[1],INK[2]);
+   doc.text(a.name+" • "+a.area,M,y);
+   doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);doc.text(pct+"%",pageW-M,y,{align:"right"});
+   doc.setFillColor(LINE[0],LINE[1],LINE[2]);doc.roundedRect(M,y+2,CW,3.4,1.7,1.7,"F");
+   if(pct>0){doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.roundedRect(M,y+2,Math.max(3.4,CW*pct/100),3.4,1.7,1.7,"F");}
+   y+=11;
+  });
+  y+=3;
+  /* Seções do relatório */
+  heading("Sobre o seu arquétipo");
+  para(w.desc,11,INK,5.6);y+=2;
+  heading("Seus pontos fortes");
+  bullets(w.strong,false);
+  heading("Pontos de atenção");
+  bullets(w.watch,false);
+  heading("Seus próximos passos");
+  bullets(w.steps,true);
+  heading("Mentoria recomendada");
+  need(24);
+  doc.setFillColor(SOFT[0],SOFT[1],SOFT[2]);doc.roundedRect(M,y,CW,22,3,3,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);
+  doc.text(w.mentor,M+6,y+8.5);
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(INK[0],INK[1],INK[2]);
+  var mLines=doc.splitTextToSize("Mentorias práticas de até 2 meses, com casos e ações práticas, para você desenvolver a habilidade e ficar pronto para o mercado.",CW-12);
+  doc.text(mLines,M+6,y+14.5);
+  y+=28;
+  para("Relatório gerado para "+(state.name||"você")+(state.email?" ("+state.email+")":"")+" a partir das suas respostas no Quiz de Arquétipos do ITB Learning.",9,MUTED,4.6);
+  /* Rodapé em todas as páginas */
+  var pages=doc.getNumberOfPages();
+  for(var p=1;p<=pages;p++){
+   doc.setPage(p);
+   doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.3);doc.line(M,FOOT-4,pageW-M,FOOT-4);
+   doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);
+   doc.text("ITB Learning",M,FOOT);
+   doc.setFont("helvetica","normal");doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+   doc.text("Transformamos potencial em oportunidade.",M+24,FOOT);
+   doc.text("Página "+p+" de "+pages,pageW-M,FOOT,{align:"right"});
+  }
+  var slug=w.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-");
+  doc.save("relatorio-itb-learning-"+slug+".pdf");
+  restore();
+ }catch(err){
+  restore();
+  if(label){label.innerHTML="Não foi possível gerar o PDF agora — tente de novo";setTimeout(restore,2600);}
  }
- try{sessionStorage.setItem(key,"sending");}catch(e){}
- reportEmailState={status:"sending",msg:"Enviando seu relatório por e-mail…"};
- renderEmailStatus();
- fetch(SERVER_BASE+"/api/send-report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({attempt:state.attempt,email:state.email,report:buildReportText()})})
- .then(function(r){
-   if(!r.ok)throw new Error("HTTP "+r.status);
-   try{sessionStorage.setItem(key,"sent");}catch(e){}
-   reportEmailState={status:"sent",msg:"Relatório enviado para "+state.email+" ✓"};
-   renderEmailStatus();
- })
- .catch(function(){
-   try{sessionStorage.setItem(key,"failed");}catch(e){}
-   reportEmailState={status:"failed",msg:"Não conseguimos enviar o e-mail agora — seu relatório está liberado nesta página"};
-   renderEmailStatus();
- });
 }
 /* ===== Ligação com o servidor de confirmação do Pix ===== */
 function setPayStatus(msg){var el=document.getElementById("payStatus");if(el){el.textContent=msg;el.classList.remove("hidden");}}
@@ -628,7 +694,6 @@ function onServerUnlock(data){
  SERVER_UNLOCK_INFO={attempt:state.attempt,paymentId:(data&&data.payment_id)?String(data.payment_id):""};
  saveQuizState();
  buildReport();show("s-report");
- sendReportEmail();
 }
 function pollTimeout(){
  stopPolling();
@@ -662,7 +727,6 @@ function checkMpReturn(){
     }
     buildReport();
     show("s-report");
-    sendReportEmail();
     return true;
   }
   if(status){
@@ -683,7 +747,7 @@ function checkMpReturn(){
  }catch(e){}
  return false;
 }
-document.getElementById("startBtn").addEventListener("click",function(){state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";SERVER_UNLOCK_INFO=null;reportEmailState={status:"idle",msg:""};stopPolling();renderQ();show("s-quiz");});
+document.getElementById("startBtn").addEventListener("click",function(){state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";SERVER_UNLOCK_INFO=null;stopPolling();renderQ();show("s-quiz");});
 document.getElementById("backBtn").addEventListener("click",function(){
  if(state.idx===0){show("s-intro");return;}
  var prev=state.answers.pop();if(prev)state.scores[prev]--;state.idx--;renderQ();
@@ -714,11 +778,13 @@ if(pixCopyBtn){pixCopyBtn.addEventListener("click",function(){
 });}
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&pollTimer)checkStatus();});
 var returnViewBtn=document.getElementById("returnViewBtn");
-if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");sendReportEmail();}else{show("s-pix");}});}
+if(returnViewBtn){returnViewBtn.addEventListener("click",function(){if(MP_RETURN_INFO){buildReport();show("s-report");}else{show("s-pix");}});}
 var returnRestartBtn=document.getElementById("returnRestartBtn");
-if(returnRestartBtn){returnRestartBtn.addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;reportEmailState={status:"idle",msg:""};stopPolling();state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});}
+if(returnRestartBtn){returnRestartBtn.addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});}
 document.getElementById("backToLocked").addEventListener("click",function(){show("s-locked");});
-document.getElementById("restartBtn").addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;reportEmailState={status:"idle",msg:""};stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
+document.getElementById("restartBtn").addEventListener("click",function(){MP_RETURN_INFO=null;SERVER_UNLOCK_INFO=null;stopPolling();try{sessionStorage.removeItem("itb-quiz-mp-state");}catch(e){}state.idx=0;state.answers=[];state.scores={A:0,E:0,N:0};state.attempt="";show("s-intro");});
+var pdfBtnEl=document.getElementById("pdfBtn");
+if(pdfBtnEl){pdfBtnEl.addEventListener("click",function(){downloadReportPdf();});}
 /* Retorno do Mercado Pago: se a URL trouxer approved + payment_id, libera na abertura */
 checkMpReturn();
 /* Toast rotativo — elemento ilustrativo do funil */
