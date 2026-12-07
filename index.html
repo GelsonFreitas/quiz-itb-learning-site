@@ -206,7 +206,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
       </div>
       <div class="meta"><span>✓ 12 perguntas</span><span>✓ Resultado na hora</span><span>✓ Relatório completo</span></div>
       <div id="browserNote" class="hidden" style="margin:14px 0;padding:14px 16px;border-radius:12px;background:#fef3c7;color:#92400e;text-align:left;line-height:1.5">
-        <b>💡 Para a melhor experiência, abre este teste no Chrome ou noutro navegador:</b> aqui dentro do Instagram algumas funções, como o PDF e o pagamento, podem não funcionar bem.
+        <b>💡 Para a melhor experiência, recomendamos abrir este teste no Chrome ou noutro navegador para teres acesso completo ao teste.</b>
         <a href="intent://quiz-itb-learning.onrender.com/#Intent;scheme=https;package=com.android.chrome;end" style="display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;background:#16a34a;color:#fff;text-decoration:none;font-weight:700">Abrir no Chrome</a>
         <button type="button" id="browserNoteDismiss" style="display:inline-block;margin:10px 0 0 8px;padding:10px 14px;border-radius:999px;border:1px solid #92400e;background:transparent;color:#92400e;font-weight:700;cursor:pointer">Continuar aqui mesmo</button>
       </div>
@@ -491,6 +491,16 @@ function downloadReportPdf(){
   if(!window.jspdf||!window.jspdf.jsPDF){restore();if(label){label.innerHTML="Não foi possível gerar o PDF agora — tente de novo";setTimeout(restore,2600);}return;}
   if(!hasQuizScores()){state.scores={A:4,E:4,N:4};state.winner=winnerKey();}
   var w=ARCH[state.winner];
+  var BOOKS={
+   A:["\"Factfulness\" — Hans Rosling","\"Como Mentir com Estatística\" — Darrell Huff","\"Storytelling com Dados\" — Cole Nussbaumer Knaflic"],
+   E:["\"Os 7 Hábitos das Pessoas Altamente Eficazes\" — Stephen R. Covey","\"Comece pelo Porquê\" — Simon Sinek","\"Essencialismo\" — Greg McKeown"],
+   N:["\"Como Fazer Amigos e Influenciar Pessoas\" — Dale Carnegie","\"Como Chegar ao Sim\" — Roger Fisher e William Ury","\"Nunca Divida a Diferença\" — Chris Voss"]
+  };
+  var START={
+   A:["Escolha uma planilha real (gastos, vendas ou estudos) e monte um painel simples com 3 indicadores","Faça um curso introdutório de Excel e Power BI e aplique no seu próprio trabalho","Pratique apresentar uma conclusão em 3 frases, sem jargão técnico","Guarde 2 análises num portfólio para mostrar o seu trabalho"],
+   E:["Defina as 3 prioridades da semana, por escrito, toda segunda-feira","Acompanhe tarefas e prazos num quadro visual, com tudo à vista","Faça uma reunião curta de alinhamento por semana com a sua equipa","Reveja o plano no fim da semana e ajuste o que não funcionou"],
+   N:["Prepare um pitch de 30 segundos sobre você ou o seu produto","Antes de cada conversa importante, escreva o que você quer e o que a outra pessoa quer","Registe cada negociação e faça o follow-up em até 24 horas","Pratique escuta ativa: faça 3 perguntas antes de apresentar a sua proposta"]
+  };
   var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
   var pageW=210,pageH=297,M=18,CW=pageW-2*M,FOOT=pageH-14;
   var NAVY=[10,42,107],BLUE=[22,79,214],INK=[13,27,51],MUTED=[90,107,138],SOFT=[227,236,255],LINE=[219,230,248];
@@ -550,20 +560,31 @@ function downloadReportPdf(){
   doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(INK[0],INK[1],INK[2]);
   doc.text("Mentoria recomendada: "+w.mentor,M+7,y+25);
   y+=38;
-  /* Perfil em números */
-  heading("Seu perfil em números");
+  /* Gráfico de barras — o seu perfil em números */
+  heading("O seu perfil em números");
   var total=QUESTIONS.length;
-  ["A","E","N"].forEach(function(k){
-   var a=ARCH[k];var pct=Math.round((state.scores[k]/total)*100);
-   need(11);
-   doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(INK[0],INK[1],INK[2]);
-   doc.text(a.name+" • "+a.area,M,y);
-   doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);doc.text(pct+"%",pageW-M,y,{align:"right"});
-   doc.setFillColor(LINE[0],LINE[1],LINE[2]);doc.roundedRect(M,y+2,CW,3.4,1.7,1.7,"F");
-   if(pct>0){doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.roundedRect(M,y+2,Math.max(3.4,CW*pct/100),3.4,1.7,1.7,"F");}
-   y+=11;
-  });
-  y+=3;
+  (function(){
+   var keys=["A","E","N"];
+   var chartH=52,barW=26,gap=(CW-3*barW)/4;
+   need(chartH+24);
+   var baseY=y+chartH;
+   doc.setDrawColor(LINE[0],LINE[1],LINE[2]);doc.setLineWidth(0.3);
+   doc.line(M,baseY,pageW-M,baseY);
+   keys.forEach(function(k,i){
+    var a=ARCH[k];var v=state.scores[k]||0;var pct=Math.round((v/total)*100);
+    var h=Math.max(2,(v/total)*chartH);
+    var x0=M+gap+i*(barW+gap);
+    if(v>0){doc.setFillColor(BLUE[0],BLUE[1],BLUE[2]);doc.roundedRect(x0,baseY-h,barW,h,1.5,1.5,"F");}
+    else{doc.setFillColor(LINE[0],LINE[1],LINE[2]);doc.roundedRect(x0,baseY-h,barW,h,1.5,1.5,"F");}
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(NAVY[0],NAVY[1],NAVY[2]);
+    doc.text(pct+"%",x0+barW/2,baseY-h-3,{align:"center"});
+    doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(INK[0],INK[1],INK[2]);
+    doc.text(a.name,x0+barW/2,baseY+6,{align:"center"});
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(MUTED[0],MUTED[1],MUTED[2]);
+    doc.text(v+" de "+total+" respostas",x0+barW/2,baseY+11,{align:"center"});
+   });
+   y=baseY+18;
+  })();
   /* Seções do relatório */
   heading("Sobre o seu arquétipo");
   para(w.desc,11,INK,5.6);y+=2;
@@ -582,6 +603,12 @@ function downloadReportPdf(){
   var mLines=doc.splitTextToSize("Mentorias práticas de até 2 meses, com casos e ações práticas, para você desenvolver a habilidade e ficar pronto para o mercado.",CW-12);
   doc.text(mLines,M+6,y+14.5);
   y+=28;
+  /* Livros para aprofundar o seu perfil */
+  heading("Livros para aprofundar o seu perfil");
+  bullets(BOOKS[state.winner],false);
+  /* Pontos de partida para começar a aperfeiçoar o perfil */
+  heading("Pontos de partida — comece por aqui");
+  bullets(START[state.winner],true);
   para("Relatório gerado para "+(state.name||"você")+(state.email?" ("+state.email+")":"")+" a partir das suas respostas no Quiz de Arquétipos do ITB Learning.",9,MUTED,4.6);
   /* Rodapé em todas as páginas */
   var pages=doc.getNumberOfPages();
