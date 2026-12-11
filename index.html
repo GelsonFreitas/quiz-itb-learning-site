@@ -228,6 +228,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6;pad
     <div class="progress-wrap">
       <div class="progress-top"><button id="backBtn">← Voltar</button><span id="qCounter">Pergunta 1 de 12</span><span id="qPct">0%</span></div>
       <div class="bar"><i id="barFill"></i></div>
+      <p id="qCheer" class="q-cheer" style="text-align:center;color:var(--muted);font-size:13px;min-height:18px;margin:6px 0 0"></p>
     </div>
     <div class="card quiz-card">
       <span class="tag" id="qTag">Pergunta 1</span>
@@ -394,6 +395,8 @@ function renderQ(){
  var pct=Math.round((state.idx/QUESTIONS.length)*100);
  document.getElementById("qPct").textContent=pct+"%";
  document.getElementById("barFill").style.width=pct+"%";
+ var cheer=document.getElementById("qCheer");
+ if(cheer){cheer.textContent=state.idx>=8?"Faltam poucas — estás quase lá!":(state.idx>=4?"Já vais a meio — continua!":"");}
  document.getElementById("qTag").textContent="Pergunta "+(state.idx+1);
  document.getElementById("qText").textContent=q.t;
  var box=document.getElementById("options");box.innerHTML="";
@@ -500,6 +503,11 @@ function downloadReportPdf(){
    A:["Escolha uma planilha real (gastos, vendas ou estudos) e monte um painel simples com 3 indicadores","Faça um curso introdutório de Excel e Power BI e aplique no seu próprio trabalho","Pratique apresentar uma conclusão em 3 frases, sem jargão técnico","Guarde 2 análises num portfólio para mostrar o seu trabalho"],
    E:["Defina as 3 prioridades da semana, por escrito, toda segunda-feira","Acompanhe tarefas e prazos num quadro visual, com tudo à vista","Faça uma reunião curta de alinhamento por semana com a sua equipa","Reveja o plano no fim da semana e ajuste o que não funcionou"],
    N:["Prepare um pitch de 30 segundos sobre você ou o seu produto","Antes de cada conversa importante, escreva o que você quer e o que a outra pessoa quer","Registe cada negociação e faça o follow-up em até 24 horas","Pratique escuta ativa: faça 3 perguntas antes de apresentar a sua proposta"]
+  };
+  var PLAN={
+   A:["Semana 1 — Escolhe uma planilha real (gastos, vendas ou estudos) e tira 30 minutos para explorar os dados: o que os números já te dizem?","Semana 2 — Monta o teu primeiro painel simples em Excel ou Power BI com 3 indicadores e mostra o resultado a alguém","Semana 3 — Mede o progresso: revê o painel, corrige o que não ficou claro e regista o que aprendeste","Semana 4 — Consolida: guarda o painel no teu portfólio e escolhe o próximo conjunto de dados para analisar"],
+   E:["Semana 1 — Escreve as tuas 3 prioridades da semana e organiza as tarefas num quadro visual, com tudo à vista","Semana 2 — Pratica a rotina: uma reunião curta de alinhamento por semana e uma revisão diária de 5 minutos","Semana 3 — Mede o progresso: quantas tarefas foram concluídas no prazo? O que travou e porquê?","Semana 4 — Consolida: ajusta a rotina com o que funcionou e define o teu próximo objetivo de gestão"],
+   N:["Semana 1 — Escreve o teu pitch de 30 segundos e treina-o em voz alta 3 vezes","Semana 2 — Pratica numa conversa real: faz 3 perguntas antes de apresentar a tua proposta","Semana 3 — Mede o progresso: regista as conversas, o que funcionou e o que podes melhorar","Semana 4 — Consolida: faz o follow-up de todos os contactos e define a tua próxima meta de vendas"]
   };
   var doc=new window.jspdf.jsPDF({unit:"mm",format:"a4"});
   var pageW=210,pageH=297,M=18,CW=pageW-2*M,FOOT=pageH-14;
@@ -609,6 +617,9 @@ function downloadReportPdf(){
   /* Pontos de partida para começar a aperfeiçoar o perfil */
   heading("Pontos de partida — comece por aqui");
   bullets(START[state.winner],true);
+  /* Mini-plano de 4 semanas */
+  heading("O teu plano — próximas 4 semanas");
+  bullets(PLAN[state.winner],false);
   para("Relatório gerado para "+(state.name||"você")+(state.email?" ("+state.email+")":"")+" a partir das suas respostas no Quiz de Arquétipos do ITB Learning.",9,MUTED,4.6);
   /* Rodapé em todas as páginas */
   var pages=doc.getNumberOfPages();
